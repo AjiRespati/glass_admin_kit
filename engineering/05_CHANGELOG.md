@@ -1,11 +1,6 @@
-# Changelog
+# Glass Admin Kit
 
-All notable changes to **Glass Admin Kit** will be documented in this file.
-
-This project follows:
-
-- Semantic Versioning (SemVer)
-- Keep a Changelog
+> Changelog
 
 ---
 
@@ -13,46 +8,133 @@ This project follows:
 |------|-------|
 | Project | Glass Admin Kit |
 | Document | Changelog |
-| Version | Checkpoint 001.1 |
+| Version | Checkpoint 001.2 |
 | Project Version | v0.0.1 |
 | Status | Active Development |
-| Last Updated | 2026-07-01 |
+| Last Updated | 2026-07-02 |
 
 ---
 
 # Purpose
 
-Dokumen ini mencatat perubahan penting yang terjadi pada setiap **Milestone** dan **Release**.
+Changelog mencatat perubahan penting yang telah menjadi bagian resmi dari Glass Admin Kit.
 
-CHANGELOG **bukan** riwayat Git.
+Dokumen ini ditujukan untuk membantu seluruh stakeholder memahami perkembangan produk dari waktu ke waktu.
 
-CHANGELOG menjelaskan:
+Changelog **bukan** riwayat implementasi.
 
-- apa yang berubah
-- mengapa perubahan tersebut penting
-- kapan perubahan dirilis
-
-Git tetap menjadi sumber histori implementasi secara detail.
+Riwayat implementasi berada pada Git History.
 
 ---
 
-# Changelog Policy
+# Changelog Scope
 
-Glass Admin Kit menggunakan kebijakan berikut.
+CHANGELOG hanya mencatat perubahan yang telah menjadi bagian dari:
 
-## CHANGELOG diperbarui hanya ketika:
+- Milestone
+- Release
 
-- sebuah Milestone selesai, atau
-- sebuah Release dipublikasikan.
+CHANGELOG **tidak mencatat**:
 
-CHANGELOG **tidak diperbarui** untuk:
+- Commit
+- Pull Request
+- Sprint
+- Task (GAK)
+- Refactor kecil
+- Perubahan internal yang tidak menghasilkan capability baru
 
-- setiap Commit
-- setiap Task (GAK)
-- setiap Pull Request
-- setiap Refactor kecil
+---
 
-Dengan demikian CHANGELOG tetap ringkas dan memiliki nilai dokumentasi yang tinggi.
+# Changelog Philosophy
+
+Glass Admin Kit mengikuti prinsip:
+
+> Document capabilities, not implementation details.
+
+Yang dicatat adalah:
+
+- capability baru
+- perubahan yang berdampak
+- perubahan yang terlihat oleh pengguna atau developer framework
+
+Bukan daftar commit.
+
+Contoh yang baik:
+
+```
+Added Responsive Layout System.
+```
+
+Contoh yang kurang baik:
+
+```
+Refactor ResponsiveProvider.
+```
+
+---
+
+# Ownership
+
+Product Owner
+
+- menyetujui Release.
+
+Technical Lead
+
+- menyusun Release Notes.
+- memperbarui CHANGELOG.
+
+Implementation Engineer
+
+- menyediakan informasi implementasi yang diperlukan.
+- tidak memperbarui CHANGELOG secara langsung.
+
+---
+
+# Release Workflow
+
+Perubahan mengikuti alur berikut.
+
+```
+Sprint
+
+↓
+
+Sprint Review
+
+↓
+
+Milestone Complete
+
+↓
+
+Prepare Release Notes
+
+↓
+
+Update CHANGELOG
+
+↓
+
+Git Tag
+
+↓
+
+Release
+```
+
+CHANGELOG diperbarui hanya pada tahap Release Notes.
+
+---
+
+# Changelog Governance
+
+CHANGELOG diperbarui apabila:
+
+- Milestone selesai.
+- Release dipublikasikan.
+
+CHANGELOG tidak diperbarui selama Sprint masih berjalan.
 
 ---
 
@@ -78,224 +160,15 @@ Task
 Commit
 ```
 
-Hubungan dengan CHANGELOG:
-
-| Level | Dicatat di CHANGELOG |
-|--------|----------------------|
-| Release | ✅ Ya |
-| Milestone | ✅ Ya |
-| Sprint | ❌ Tidak |
-| Task | ❌ Tidak |
-| Commit | ❌ Tidak |
-
----
-
-# Release Status
-
-| Version | Status |
-|----------|--------|
-| v0.0.1 Foundation | Active Development |
-| v0.1.0 Alpha | Planned |
-| v0.5.0 Beta | Planned |
-| v1.0.0 Stable | Planned |
-
----
-
-# [Unreleased]
-
-Perubahan yang telah selesai tetapi belum menjadi bagian dari Milestone atau Release.
-
-Bagian ini boleh digunakan sementara selama proses development.
-
-Ketika Milestone selesai, seluruh isi bagian ini dipindahkan ke versi yang sesuai.
-
----
-
-# [0.0.1] - Foundation
-
-Status
-
-🚧 In Progress
-
-Codename
-
-Foundation
-
----
-
-## Milestone
-
-Foundation
-
-Status:
-
-In Progress
-
----
-
-## Goal
-
-Membangun fondasi engineering Glass Admin Kit.
-
----
-
-## Planned Deliverables
-
-### Foundation
-
-- Project Bootstrap
-- Theme Foundation
-- Design Tokens
-- Theme Extension
-- Responsive Engine
-- Responsive Extension
-- Glass Scaffold
-
----
-
-## Added
-
-### Documentation
-
-- Engineering Handbook
-- Architecture
-- Design System
-- Product Roadmap
-- Changelog
-- Architecture Decision Records
-- Project Structure
-- Code Style
-- Git Workflow
-- Product Backlog
-
----
-
-### Engineering
-
-- Development workflow
-- Coding standard
-- Documentation standard
-- Sprint workflow
-- Git convention
-
----
-
-### Architecture
-
-- Feature First Architecture
-- Layer responsibilities
-- Dependency rules
-- Routing strategy
-- Riverpod strategy
-
----
-
-### Design System
-
-- Design tokens
-- Layout system
-- Typography hierarchy
-- Responsive guideline
-- Glass UI guideline
-
----
-
-## Changed
-
-None.
-
----
-
-## Deprecated
-
-None.
-
----
-
-## Removed
-
-None.
-
----
-
-## Fixed
-
-None.
-
----
-
-## Security
-
-None.
-
----
-
-## Refactor
-
-None.
-
----
-
-# Future Releases
-
-## v0.1.0 Alpha
-
-Planned Milestones
-
-- Component Library
-- Dashboard Experience
-- Demo Application
-
----
-
-## v0.5.0 Beta
-
-Planned Milestones
-
-- Authentication
-- Data Layer
-- Repository
-- API Integration
-
----
-
-## v1.0.0 Stable
-
-Target Deliverables
-
-- Stable API
-- Complete Documentation
-- Responsive Validation
-- Accessibility
-- Performance Optimization
-
----
-
-# Release Checklist
-
-Sebelum sebuah Release dibuat:
-
-- [ ] Seluruh Sprint selesai
-- [ ] Seluruh Milestone selesai
-- [ ] flutter analyze bersih
-- [ ] Android Build berhasil
-- [ ] Web Build berhasil
-- [ ] Dokumentasi sinkron
-- [ ] CHANGELOG diperbarui
-- [ ] Version diperbarui
-- [ ] Git Tag dibuat
-
----
-
-# Milestone Checklist
-
-Sebelum Milestone dinyatakan selesai:
-
-- [ ] Seluruh Task selesai
-- [ ] Sprint Review selesai
-- [ ] Tidak ada blocker
-- [ ] Deliverables lengkap
-- [ ] Technical Debt terdokumentasi
+Hubungan dengan CHANGELOG.
+
+| Level | Dicatat |
+|---------|----------|
+| Release | ✅ |
+| Milestone | ✅ |
+| Sprint | ❌ |
+| Task | ❌ |
+| Commit | ❌ |
 
 ---
 
@@ -307,7 +180,7 @@ Glass Admin Kit menggunakan Semantic Versioning.
 MAJOR.MINOR.PATCH
 ```
 
-Contoh:
+Contoh.
 
 ```
 0.0.1
@@ -316,86 +189,255 @@ Contoh:
 
 0.5.0
 
+0.9.0
+
 1.0.0
 ```
 
-### Major
+---
 
-Breaking changes.
+## Major
+
+Breaking Changes.
 
 ---
 
-### Minor
+## Minor
 
 Capability baru.
 
 ---
 
-### Patch
+## Patch
 
-Bug fix.
-
----
-
-# Codename History
-
-| Version | Codename |
-|----------|----------|
-| 0.0.1 | Foundation |
-| 0.1.0 | Alpha |
-| 0.5.0 | Beta |
-| 1.0.0 | Stable |
+Bug Fix.
 
 ---
 
-# Documentation Policy
+# Release Status
 
-Perubahan dokumentasi mengikuti aturan berikut.
-
-| Dokumen | Kapan Diperbarui |
-|----------|------------------|
-| Engineering Handbook | Jika prinsip engineering berubah |
-| Architecture | Jika arsitektur berubah |
-| Design System | Jika design system berubah |
-| Roadmap | Jika roadmap berubah |
-| Changelog | Setelah Milestone atau Release selesai |
-| Decisions | Jika ada keputusan baru |
-| Project Structure | Jika struktur berubah |
-| Code Style | Jika coding standard berubah |
-| Git Workflow | Jika workflow berubah |
-| Backlog | Saat status task berubah |
+| Version | Codename | Status |
+|-----------|-----------|--------|
+| v0.0.1 | Foundation | Active Development |
+| v0.1.0 | Alpha | Planned |
+| v0.5.0 | Beta | Planned |
+| v0.9.0 | RC | Planned |
+| v1.0.0 | Stable | Planned |
 
 ---
 
-# Notes
+# [Unreleased]
 
-Git History menjelaskan:
+Perubahan yang telah selesai namun belum menjadi bagian Release resmi.
 
-> bagaimana implementasi dilakukan.
+Bagian ini digunakan sebagai draft Release Notes.
 
-CHANGELOG menjelaskan:
+Ketika Milestone selesai.
 
-> apa yang berubah dan mengapa perubahan tersebut penting.
+Seluruh isi dipindahkan ke versi yang sesuai.
 
-Kedua dokumen saling melengkapi.
+---
+
+# [0.0.1] Foundation
+
+Status
+
+🚧 In Progress
+
+---
+
+## Milestone
+
+Foundation
+
+---
+
+## Goal
+
+Membangun pondasi engineering Glass Admin Kit.
+
+---
+
+## Added
+
+### Engineering Foundation
+
+- Engineering Playbook
+- Software Architecture
+- Design System
+- Product Roadmap
+- Product Backlog
+- Sprint Guide
+
+---
+
+### Core Foundation
+
+- Project Bootstrap
+- Theme System
+- Responsive Engine
+- Design Tokens
+- Glass Scaffold
+
+---
+
+### Development Workflow
+
+- Sprint Based Development
+- Milestone Driven Release
+- Architecture Decision Records
+- Engineering Governance
+
+---
+
+## Changed
+
+None.
+
+---
+
+## Fixed
+
+None.
+
+---
+
+## Removed
+
+None.
+
+---
+
+## Deprecated
+
+None.
+
+---
+
+## Security
+
+None.
+
+---
+
+# Future Releases
+
+## v0.1.0 Alpha
+
+Target Capability.
+
+- Component Library
+- Dashboard Experience
+- Responsive Demo
+
+---
+
+## v0.5.0 Beta
+
+Target Capability.
+
+- Authentication
+- Repository Layer
+- Data Layer
+- Mock Service
+
+---
+
+## v0.9.0 RC
+
+Target Capability.
+
+- Stabilization
+- Bug Fixing
+- Performance Improvement
+
+---
+
+## v1.0.0 Stable
+
+Target Capability.
+
+- Production Ready
+- Complete Documentation
+- Performance Optimization
+- Accessibility
+
+---
+
+# Milestone Exit Checklist
+
+Sebelum Milestone dinyatakan selesai.
+
+- [ ] Seluruh Sprint selesai.
+- [ ] Deliverable selesai.
+- [ ] Sprint Review selesai.
+- [ ] Technical Debt diterima.
+- [ ] Dokumentasi sinkron.
+
+---
+
+# Release Checklist
+
+Sebelum Release dipublikasikan.
+
+- [ ] Milestone selesai.
+- [ ] Build berhasil.
+- [ ] flutter analyze bersih.
+- [ ] CHANGELOG diperbarui.
+- [ ] Version diperbarui.
+- [ ] Git Tag dibuat.
+
+---
+
+# Revision Policy
+
+CHANGELOG boleh diperbaiki apabila:
+
+- typo
+- formatting
+- tautan dokumentasi
+
+Isi Release yang telah dipublikasikan tidak boleh diubah.
+
+Perubahan capability dicatat pada Release berikutnya.
+
+---
+
+# Related Documents
+
+- 01_ENGINEERING_HANDBOOK.md
+- 04_ROADMAP.md
+- 06_DECISIONS.md
+- 10_BACKLOG.md
+- 11_SPRINT_GUIDE.md
 
 ---
 
 # Revision History
 
+## Checkpoint 001
+
+Initial Changelog.
+
 ## Checkpoint 001.1
+
+- Changelog mengikuti Milestone.
+- Menambahkan Changelog Policy.
+
+## Checkpoint 001.2
 
 ### Added
 
-- Changelog Policy
-- Development Hierarchy
-- Milestone Checklist
-- Release Checklist
-- Documentation Policy
+- Changelog Scope
+- Changelog Philosophy
+- Ownership
+- Release Workflow
+- Changelog Governance
+- Revision Policy
 
 ### Changed
 
-- CHANGELOG sekarang hanya diperbarui saat Milestone atau Release selesai.
-- Sprint dan Task tidak lagi dicatat di CHANGELOG.
-- Struktur mengikuti workflow:
-  Release → Milestone → Sprint → Task → Commit.
+- CHANGELOG berfokus pada capability, bukan implementasi.
+- Menambahkan Release Candidate (RC).
+- Menyesuaikan workflow dengan Sprint Based Development.
+- Menyesuaikan referensi dokumentasi ke folder engineering.

@@ -1,6 +1,6 @@
 # Glass Admin Kit
 
-> Design System Documentation
+> Design System
 
 ---
 
@@ -8,290 +8,175 @@
 |------|-------|
 | Project | Glass Admin Kit |
 | Document | Design System |
-| Version | Checkpoint 001 |
+| Version | Checkpoint 001.2 |
 | Project Version | v0.0.1 |
 | Codename | Foundation |
 | Status | Active Development |
-| Last Updated | 2026-06-30 |
-
----
-
-# Table of Contents
-
-1. Purpose
-2. Design Philosophy
-3. Design Principles
-4. Layout System
-5. Responsive System
-6. Spacing System
-7. Radius System
-8. Elevation
-9. Blur
-10. Opacity
-11. Color System
-12. Typography
-13. Motion
-14. Icons
-15. Component Rules
-16. Glass Components
-17. Accessibility
-18. Do & Don't
-19. Future Evolution
+| Last Updated | 2026-07-02 |
 
 ---
 
 # Purpose
 
-Design System memastikan seluruh aplikasi memiliki tampilan yang:
+Design System mendefinisikan bahasa visual resmi Glass Admin Kit.
+
+Dokumen ini menjadi acuan seluruh Engineering Team dalam membangun antarmuka yang:
 
 - konsisten
 - modern
-- mudah dikembangkan
+- reusable
+- scalable
+- responsive
 - mudah dipelihara
-- mudah digunakan
 
-Setiap halaman harus terasa berasal dari sistem yang sama.
+---
 
-Bukan kumpulan widget yang kebetulan terlihat mirip.
+# Design System Scope
+
+Design System mengatur:
+
+- Visual Language
+- Design Tokens
+- Theme
+- Typography
+- Color
+- Spacing
+- Radius
+- Elevation
+- Blur
+- Motion
+- Responsive Behavior
+- Component Guideline
+
+Design System **tidak menjelaskan implementasi Flutter**.
+
+Implementasi dijelaskan pada:
+
+- Architecture
+- Code Style
 
 ---
 
 # Design Philosophy
 
-Glass Admin Kit mengadopsi filosofi:
+Glass Admin Kit menggunakan filosofi berikut.
 
-> Less Decoration. More Hierarchy.
+> Beautiful by Design.
+>
+> Consistent by Default.
+>
+> Reusable by Architecture.
 
-UI modern tidak dibangun dengan banyak warna.
+Visual yang baik bukan berasal dari kreativitas setiap halaman.
 
-UI modern dibangun dengan:
-
-- spacing
-- hierarchy
-- typography
-- motion
-- transparency
-- consistency
+Visual yang baik berasal dari sistem yang konsisten.
 
 ---
 
-# Core Principles
+# Design Principles
 
-## Token First
+Seluruh Design System mengikuti prinsip berikut.
 
-Seluruh nilai visual berasal dari token.
+## Consistency
 
-Contoh:
-
-✔
-
-```dart
-AppSpacing.lg
-```
-
-✗
-
-```dart
-EdgeInsets.all(19)
-```
+Seluruh halaman menggunakan aturan visual yang sama.
 
 ---
 
-## Consistency First
+## Reusability
 
-Jika dua halaman memiliki fungsi yang sama,
+Component digunakan kembali.
 
-maka tampilannya harus sama.
-
----
-
-## Reusable First
-
-Jika sebuah UI muncul lebih dari satu kali,
-
-buat menjadi reusable component.
+Duplikasi visual dihindari.
 
 ---
 
-## Responsive by Default
+## Simplicity
 
-Semua widget harus mampu beradaptasi.
-
-Responsive bukan fitur tambahan.
-
-Responsive adalah standar.
+Lebih memilih visual sederhana daripada dekorasi berlebihan.
 
 ---
 
-# Layout System
+## Accessibility
 
-Menggunakan **8-point Grid System**.
-
-Semua ukuran mengikuti kelipatan 4 atau 8.
-
-Contoh:
-
-```
-4
-8
-12
-16
-20
-24
-32
-40
-48
-64
-80
-96
-```
-
-Tidak menggunakan angka acak.
+Design harus dapat digunakan oleh sebanyak mungkin pengguna.
 
 ---
 
-# Content Width
+## Responsive First
 
-| Device | Max Width |
-|---------|----------:|
-| Mobile | Full |
-| Tablet | 960 |
-| Desktop | 1440 |
+Seluruh layout dirancang untuk:
 
-Konten utama berada di tengah.
-
----
-
-# Responsive Breakpoints
-
-| Device | Width |
-|---------|------:|
-| Mobile | <768 |
-| Tablet | 768–1199 |
-| Desktop | >=1200 |
-
-Gunakan:
-
-```dart
-context.responsive
-```
-
-Bukan MediaQuery langsung.
+- Mobile
+- Tablet
+- Desktop
+- Web
 
 ---
 
-# Spacing System
+## Theme Driven
 
-Semua spacing berasal dari:
+Visual berasal dari Theme.
 
-```dart
-AppSpacing
-```
-
-| Token | Value |
-|--------|-------|
-| xs | 4 |
-| sm | 8 |
-| md | 16 |
-| lg | 24 |
-| xl | 32 |
-| xxl | 48 |
-| xxxl | 64 |
-
-Gunakan Gap.
-
-Contoh:
-
-```dart
-Gap(AppSpacing.lg)
-```
+Bukan dari hardcoded color.
 
 ---
 
-# Radius System
+# Design Tokens
 
-Gunakan:
+Seluruh nilai visual berasal dari Design Token.
 
-```dart
-AppRadius
+Kategori token.
+
+```
+Color
+
+Typography
+
+Spacing
+
+Radius
+
+Opacity
+
+Elevation
+
+Blur
+
+Duration
+
+Breakpoint
 ```
 
-| Token | Value |
-|--------|-------|
-| xs | 4 |
-| sm | 8 |
-| md | 12 |
-| lg | 16 |
-| xl | 24 |
-| pill | 999 |
-
-Semua card menggunakan token.
-
-Tidak boleh:
-
-```dart
-BorderRadius.circular(17)
-```
+Magic number tidak diperbolehkan.
 
 ---
 
-# Elevation
+# Token Ownership
 
-Glass UI menggunakan elevation seminimal mungkin.
+Seluruh Design Token dimiliki oleh Core.
 
-Token:
+Feature tidak boleh membuat token sendiri.
 
-```dart
-AppElevation.none
+Jika token baru diperlukan.
 
-AppElevation.low
+Lakukan:
 
-AppElevation.medium
-
-AppElevation.high
 ```
+Discussion
 
-Shadow digunakan untuk hierarchy,
+↓
 
-bukan dekorasi.
+Design Review
 
----
+↓
 
-# Blur
+Design System Update
 
-Blur adalah identitas utama Glass Admin Kit.
+↓
 
-Token:
-
-```dart
-AppBlur.none
-
-AppBlur.sm
-
-AppBlur.md
-
-AppBlur.lg
-
-AppBlur.xl
+Implementation
 ```
-
-Widget tidak menentukan blur sendiri.
-
----
-
-# Opacity
-
-Token:
-
-```dart
-GlassOpacity.low
-
-GlassOpacity.medium
-
-GlassOpacity.high
-```
-
-Tidak menggunakan angka literal.
 
 ---
 
@@ -299,353 +184,392 @@ Tidak menggunakan angka literal.
 
 Seluruh warna berasal dari Theme.
 
-Widget tidak mengetahui warna.
+Dilarang menggunakan:
 
-Layer:
-
-```
-Material
-
-↓
-
-AppTheme
-
-↓
-
-GlassTheme
-
-↓
-
-Widget
+```dart
+Colors.blue
+Colors.red
+Colors.white
 ```
 
----
+Gunakan:
 
-## Semantic Colors
-
-Gunakan nama berdasarkan fungsi.
-
-Contoh:
-
-```
-primary
-
-secondary
-
-surface
-
-background
-
-success
-
-warning
-
-error
-
-info
+```dart
+context.colorScheme.primary
 ```
 
-Bukan:
+atau
 
-```
-blue
-
-red
-
-green
+```dart
+GlassTheme.of(context)
 ```
 
 ---
 
 # Typography
 
-Menggunakan Google Fonts.
+Typography mengikuti hirarki.
 
-Hierarchy:
+```
+Display
 
-| Style | Usage |
-|--------|------|
-| Display | Hero |
-| Headline | Page Title |
-| Title | Card Title |
-| Body | Content |
-| Label | Button |
+Headline
 
-Gunakan:
+Title
+
+Body
+
+Label
+```
+
+Font ditentukan melalui Theme.
+
+---
+
+# Spacing
+
+Gunakan token.
+
+Contoh.
+
+```
+AppSpacing.xs
+
+AppSpacing.sm
+
+AppSpacing.md
+
+AppSpacing.lg
+
+AppSpacing.xl
+```
+
+Tidak diperbolehkan.
 
 ```dart
-context.textTheme
+SizedBox(height: 17)
 ```
+
+---
+
+# Radius
+
+Gunakan.
+
+```
+AppRadius.sm
+
+AppRadius.md
+
+AppRadius.lg
+
+AppRadius.xl
+```
+
+---
+
+# Blur
+
+Glass effect menggunakan token.
+
+```
+AppBlur.sm
+
+AppBlur.md
+
+AppBlur.lg
+```
+
+---
+
+# Elevation
+
+Elevation menggunakan token.
+
+Hardcoded elevation tidak diperbolehkan.
 
 ---
 
 # Motion
 
-Animasi harus:
+Animasi mengikuti prinsip.
 
+- ringan
 - halus
-- singkat
 - konsisten
+- tidak mengganggu
 
-Default:
-
-```dart
-AppDurations.fast
-
-AppDurations.medium
-
-AppDurations.slow
-```
-
-Curve:
-
-```dart
-Curves.easeOutCubic
-```
-
-menjadi default.
+Seluruh durasi berasal dari token.
 
 ---
 
-# Icons
+# Responsive Design
 
-Gunakan Material Symbols.
-
-Prioritas:
-
-- outlined
-- rounded
-
-Ukuran:
-
-| Size | Usage |
-|------|------|
-| 16 | Label |
-| 20 | Button |
-| 24 | Default |
-| 32 | Hero |
-
----
-
-# Glass Components
-
-Komponen utama:
+Seluruh layout mengikuti breakpoint resmi.
 
 ```
-GlassCard
+Mobile
 
-GlassButton
+Tablet
 
-GlassSidebar
+Desktop
 
-GlassSection
-
-GlassScaffold
-
-GlassDialog
-
-GlassAvatar
-
-GlassBadge
-
-GlassSearchField
-
-GlassStatCard
+Large Desktop
 ```
 
-Semua komponen menggunakan token.
+UI menggunakan abstraction.
 
----
-
-# GlassCard Rules
-
-GlassCard:
-
-- tidak mengetahui warna
-- tidak mengetahui blur
-- tidak mengetahui radius
-
-Semua berasal dari Theme.
-
-Contoh:
-
-```dart
-GlassCard(
-    child: ...
-)
+```
+context.responsive
 ```
 
 ---
 
-# GlassButton Rules
+# Glass Language
 
-Button memiliki tiga varian.
+Glass Admin Kit menggunakan karakter visual.
 
-```
-Primary
+- translucent
+- layered
+- soft shadow
+- subtle blur
+- rounded corner
+- restrained animation
 
-Secondary
-
-Ghost
-```
-
-Semua memiliki tinggi yang konsisten.
+Glass effect digunakan untuk meningkatkan hierarchy, bukan sebagai dekorasi.
 
 ---
 
-# GlassSection
+# Component Classification
 
-Digunakan sebagai pembungkus section.
-
-Contoh:
+Component dibagi menjadi beberapa level.
 
 ```
-Dashboard
+Foundation
 
 ↓
 
-GlassSection
+Primitive
 
 ↓
 
-GlassCard
+Composite
 
 ↓
 
-Content
+Layout
+
+↓
+
+Feature
 ```
 
 ---
 
-# Dashboard Rules
+## Foundation
 
-Dashboard terdiri dari section.
+Contoh.
 
-Bukan kumpulan widget bebas.
+- Color
+- Typography
+- Radius
+- Spacing
+- Blur
 
-Contoh:
+---
+
+## Primitive
+
+Reusable component dasar.
+
+Contoh.
+
+- GlassButton
+- GlassCard
+- GlassChip
+- GlassBadge
+
+---
+
+## Composite
+
+Gabungan beberapa primitive.
+
+Contoh.
+
+- Sidebar
+- Navigation Rail
+- Toolbar
+- Dashboard Tile
+
+---
+
+## Layout
+
+Mengatur struktur halaman.
+
+Contoh.
+
+- GlassScaffold
+- DashboardLayout
+- ResponsiveLayout
+
+---
+
+## Feature
+
+Component khusus feature.
+
+Contoh.
+
+- UserMenu
+- StatisticsCard
+- ActivityTimeline
+
+---
+
+# Component Promotion Rule
+
+Apabila sebuah component digunakan oleh lebih dari satu feature.
+
+Lakukan evaluasi.
 
 ```
-Header
+Feature Component
 
 ↓
 
-Statistics
+Used by Multiple Features
 
 ↓
 
-Charts
+Promote
 
 ↓
 
-Tables
-
-↓
-
-Activity
+Core Component
 ```
 
----
+Tujuan utama.
 
-# Empty State
-
-Seluruh empty state harus memiliki:
-
-- icon
-- title
-- description
-- optional action
+- mengurangi duplikasi
+- meningkatkan konsistensi
 
 ---
 
-# Loading State
+# Design Governance
 
-Gunakan skeleton loading.
+Perubahan Design System mengikuti alur.
 
-Hindari spinner penuh layar jika data masih dapat diperkirakan.
+```
+Proposal
+
+↓
+
+Discussion
+
+↓
+
+ADR
+
+↓
+
+Design System Update
+
+↓
+
+Implementation
+```
+
+Design tidak boleh berubah langsung melalui implementasi.
 
 ---
 
-# Error State
+# Design Review
 
-Error harus menjelaskan:
+Design direview pada setiap Sprint.
 
-- apa yang terjadi
-- apa yang dapat dilakukan pengguna
+Checklist.
+
+- Theme digunakan?
+- Token digunakan?
+- Typography konsisten?
+- Responsive benar?
+- Glass effect konsisten?
+- Component reusable?
+- Tidak ada hardcoded value?
 
 ---
 
 # Accessibility
 
-Minimum touch target:
+Glass Admin Kit mempertimbangkan.
 
-48 px.
+- Contrast
+- Font Scaling
+- Touch Target
+- Keyboard Navigation
+- Focus State
 
-Kontras mengikuti Material 3.
+Accessibility merupakan bagian dari kualitas.
 
-Mendukung:
-
-- keyboard
-- screen reader
-- text scaling
-
----
-
-# Responsive Rules
-
-Desktop:
-
-gunakan sidebar.
-
-Tablet:
-
-sidebar dapat collapse.
-
-Mobile:
-
-gunakan drawer.
+Bukan fitur tambahan.
 
 ---
 
-# Do
+# Design Evolution
 
-✔ gunakan token
+Design System dapat berkembang.
 
-✔ gunakan reusable widget
+Namun seluruh perubahan mengikuti.
 
-✔ gunakan semantic color
+```
+Discussion
 
-✔ gunakan spacing system
+↓
 
-✔ gunakan typography hierarchy
+ADR
+
+↓
+
+Design System Update
+
+↓
+
+Implementation
+
+↓
+
+Sprint Review
+```
 
 ---
 
-# Don't
+# Future Design System
 
-✗ hardcoded color
+Area yang akan dikembangkan.
 
-✗ hardcoded radius
-
-✗ hardcoded spacing
-
-✗ hardcoded duration
-
-✗ widget lebih dari satu tanggung jawab
+- Iconography
+- Illustration
+- Motion Guideline
+- Loading State
+- Empty State
+- Skeleton
+- Charts
+- Data Visualization
 
 ---
 
-# Future Evolution
+# Working Agreement
 
-Design System akan berkembang dengan:
+Engineering Team menyepakati.
 
-- Motion Library
-- Animation Tokens
-- Glass Presets
-- Theme Presets
-- Icon Pack
-- Component Catalog
-- Figma Design Kit
+- Theme Driven UI
+- Token First
+- Responsive First
+- Accessibility First
+- Reusable Component
+- Design Governance
 
 ---
 
@@ -653,9 +577,23 @@ Design System akan berkembang dengan:
 
 ## Checkpoint 001
 
-- Initial Design Philosophy
-- Initial Token System
-- Initial Layout Rules
-- Initial Typography Rules
-- Initial Glass Components
-- Initial Accessibility Rules
+Initial Design System.
+
+## Checkpoint 001.2
+
+### Added
+
+- Design System Scope
+- Token Ownership
+- Component Classification
+- Component Promotion Rule
+- Design Governance
+- Design Review
+- Accessibility
+- Design Evolution
+
+### Changed
+
+- Mengganti istilah "Widget" menjadi "Component" pada konteks Design System.
+- Menyesuaikan referensi ke folder `engineering/`.
+- Design System berkembang dari kumpulan token menjadi Visual Governance.

@@ -8,31 +8,64 @@
 |------|-------|
 | Project | Glass Admin Kit |
 | Document | Architecture Decision Records |
-| Version | Checkpoint 001.1 |
+| Version | Checkpoint 001.2 |
 | Project Version | v0.0.1 |
+| Codename | Foundation |
 | Status | Active Development |
-| Last Updated | 2026-07-01 |
+| Last Updated | 2026-07-02 |
 
 ---
 
 # Purpose
 
-Dokumen ini mencatat seluruh keputusan engineering yang memiliki dampak jangka panjang terhadap Glass Admin Kit.
+Architecture Decision Records (ADR) mendokumentasikan keputusan engineering yang memiliki dampak jangka panjang terhadap Glass Admin Kit.
 
-Architecture Decision Record (ADR) menjawab pertanyaan:
+ADR menjawab pertanyaan:
 
-> **Mengapa keputusan ini diambil?**
+- Masalah apa yang dihadapi?
+- Keputusan apa yang diambil?
+- Mengapa keputusan tersebut dipilih?
+- Apa konsekuensinya?
 
-ADR membantu menjaga konsistensi project meskipun anggota tim, AI, atau implementasi berubah.
+ADR menjadi referensi resmi seluruh Engineering Team.
 
-Seluruh keputusan besar harus terdokumentasi di sini sebelum menjadi bagian permanen dari project.
+---
+
+# Decision Scope
+
+ADR digunakan untuk mendokumentasikan keputusan terkait:
+
+- Engineering
+- Software Architecture
+- Design System
+- Development Workflow
+- Release Strategy
+- Sprint Strategy
+- Dependency utama
+
+ADR **tidak digunakan** untuk:
+
+- implementasi detail
+- bug fixing
+- refactor kecil
+- perubahan kosmetik
+
+---
+
+# Decision Philosophy
+
+Glass Admin Kit mengikuti prinsip:
+
+> **Document decisions before implementation.**
+
+Keputusan besar harus didokumentasikan sebelum menjadi implementasi permanen.
 
 ---
 
 # Decision Lifecycle
 
 ```
-Proposal
+Problem
 
 ↓
 
@@ -40,24 +73,47 @@ Discussion
 
 ↓
 
-Accepted
+Proposal
 
 ↓
 
-Implemented
+ADR
 
 ↓
 
-Reviewed
+Approval
 
 ↓
 
-Superseded (optional)
+Documentation
 
 ↓
 
-Deprecated (optional)
+Implementation
+
+↓
+
+Review
 ```
+
+Perubahan besar tidak boleh langsung diimplementasikan.
+
+---
+
+# ADR Status
+
+Setiap ADR memiliki salah satu status berikut.
+
+| Status | Keterangan |
+|----------|------------|
+| Draft | Sedang disusun |
+| Proposed | Menunggu persetujuan |
+| Accepted | Disetujui |
+| Implemented | Sudah diterapkan |
+| Superseded | Digantikan ADR lain |
+| Deprecated | Tidak lagi digunakan |
+
+ADR tidak pernah dihapus.
 
 ---
 
@@ -85,19 +141,113 @@ Review
 
 ---
 
-# Decision Rules
+# ADR Ownership
 
-Semua keputusan berikut wajib memiliki ADR.
+## Product Owner
 
-- Perubahan arsitektur
-- Perubahan struktur project
-- Perubahan workflow development
-- Penambahan dependency utama
-- Perubahan Design System
-- Perubahan Release Strategy
-- Perubahan Sprint Strategy
+Bertanggung jawab terhadap:
 
-Bug fix dan refactor kecil **tidak memerlukan ADR**.
+- keputusan yang berdampak pada roadmap
+- prioritas produk
+- persetujuan perubahan strategis
+
+---
+
+## Technical Lead
+
+Bertanggung jawab terhadap:
+
+- menyusun ADR
+- menjaga konsistensi
+- melakukan Architecture Review
+- memastikan implementasi sesuai ADR
+
+---
+
+## Engineering Team
+
+Bertanggung jawab terhadap:
+
+- mengikuti ADR
+- memberikan masukan
+- melaporkan apabila ADR tidak lagi sesuai
+
+---
+
+# Decision Governance
+
+Perubahan keputusan mengikuti alur berikut.
+
+```
+Problem
+
+↓
+
+Discussion
+
+↓
+
+Proposal
+
+↓
+
+ADR
+
+↓
+
+Approval
+
+↓
+
+Documentation
+
+↓
+
+Implementation
+
+↓
+
+Sprint Review
+```
+
+Implementasi tidak boleh mendahului keputusan.
+
+---
+
+# ADR Categories
+
+## Architecture
+
+- ADR-001 Feature First Architecture
+- ADR-002 Riverpod
+- ADR-003 GoRouter
+
+---
+
+## Design System
+
+- ADR-004 Design Tokens
+- ADR-005 Theme First
+- ADR-006 Responsive by Default
+
+---
+
+## Engineering
+
+- ADR-007 Reusable Components
+- ADR-008 Small Widget Policy
+- ADR-009 Documentation First
+- ADR-010 Craftsmanship over Speed
+- ADR-011 Small Increment Commit
+- ADR-012 Documentation Before Implementation
+- ADR-013 Milestone-based Changelog
+
+---
+
+## Workflow
+
+- ADR-014 Sprint-based Development
+- ADR-015 Role-based Engineering Workflow
 
 ---
 
@@ -119,7 +269,18 @@ Bug fix dan refactor kecil **tidak memerlukan ADR**.
 | ADR-012 | Documentation Before Implementation | Accepted |
 | ADR-013 | Milestone-based Changelog | Accepted |
 | ADR-014 | Sprint-based Development | Accepted |
-| ADR-015 | AI-assisted Development Workflow | Accepted |
+| ADR-015 | Role-based Engineering Workflow | Accepted |
+
+---
+
+# ADR Quality Rule
+
+Sebuah ADR dianggap baik apabila menjawab:
+
+1. Masalah apa yang ingin diselesaikan?
+2. Keputusan apa yang diambil?
+3. Mengapa keputusan tersebut dipilih?
+4. Apa konsekuensinya?
 
 ---
 
@@ -139,19 +300,15 @@ Accepted
 
 ## Context
 
-Pada awal project, setiap GAK Task diperlakukan seperti satu Sprint.
+Task terlalu kecil untuk dijadikan satu Sprint.
 
-Pendekatan tersebut ternyata kurang tepat.
-
-Task terlalu kecil untuk menghasilkan deliverable yang bermakna.
-
-Selain itu, Sprint menjadi terlalu banyak dan sulit dievaluasi.
+Project memerlukan unit delivery yang menghasilkan capability nyata.
 
 ---
 
 ## Decision
 
-Glass Admin Kit menggunakan struktur pengembangan berikut.
+Glass Admin Kit menggunakan struktur:
 
 ```
 Release
@@ -175,31 +332,7 @@ Commit
 
 Sprint menjadi unit delivery utama.
 
-Satu Sprint terdiri atas beberapa GAK Task.
-
-Sprint harus menghasilkan satu deliverable yang jelas.
-
-Contoh:
-
-Sprint 01
-
-Goal
-
-Foundation
-
-Tasks
-
-- GAK-001
-- GAK-002
-- GAK-003
-- GAK-004
-- GAK-005
-- GAK-006
-- GAK-007
-
-Deliverable
-
-Project Foundation
+Satu Sprint terdiri atas beberapa Task dan menghasilkan satu deliverable yang jelas.
 
 ---
 
@@ -209,13 +342,11 @@ Project Foundation
 
 Tidak dipilih.
 
-Sprint menjadi terlalu kecil.
-
-Tidak memiliki deliverable yang cukup besar.
+Sprint menjadi terlalu kecil dan sulit dievaluasi.
 
 ---
 
-### One Milestone = One Task
+### One Milestone = One Sprint
 
 Tidak dipilih.
 
@@ -227,20 +358,19 @@ Milestone kehilangan makna sebagai capability besar.
 
 ### Positive
 
-- Progress lebih mudah dipahami.
-- Sprint memiliki tujuan yang jelas.
-- Sprint Review menjadi lebih bermakna.
-- Roadmap menjadi lebih sederhana.
+- Sprint memiliki tujuan jelas.
+- Progress lebih mudah diukur.
+- Sprint Review menjadi lebih bernilai.
 
 ### Negative
 
-- Membutuhkan Sprint Planning.
+- Membutuhkan Sprint Planning yang disiplin.
 
 ---
 
 ## Review
 
-Dilakukan ketika jumlah Sprint bertambah signifikan atau workflow berubah.
+Dievaluasi ketika workflow development berubah secara signifikan.
 
 ---
 
@@ -248,7 +378,7 @@ Dilakukan ketika jumlah Sprint bertambah signifikan atau workflow berubah.
 
 ## Title
 
-AI-assisted Development Workflow
+Role-based Engineering Workflow
 
 ---
 
@@ -260,17 +390,15 @@ Accepted
 
 ## Context
 
-Glass Admin Kit dikembangkan menggunakan bantuan AI.
+Project menggunakan kombinasi manusia dan AI.
 
-Setiap AI memiliki kelebihan yang berbeda.
-
-Pendekatan terbaik bukan menggunakan satu AI untuk semua pekerjaan, tetapi membagi tanggung jawab berdasarkan kekuatan masing-masing.
+Workflow tidak boleh bergantung pada tool tertentu.
 
 ---
 
 ## Decision
 
-Workflow pengembangan dibagi menjadi beberapa peran.
+Engineering Team dibagi berdasarkan role.
 
 ```
 Product Owner
@@ -281,132 +409,34 @@ Technical Lead
 
 ↓
 
-Implementation
+Implementation Engineer
 
 ↓
 
-Review
-
-↓
-
-Release
+Reviewer
 ```
 
-Implementasi saat ini:
+Role dapat diimplementasikan oleh manusia, AI, atau kombinasi keduanya.
 
-### Product Owner
-
-- Menentukan visi project.
-- Menentukan prioritas.
-- Menyetujui keputusan besar.
-
-### Technical Lead (ChatGPT)
-
-Bertanggung jawab terhadap:
-
-- Architecture Review
-- Engineering Review
-- Sprint Planning
-- Sprint Review
-- Technical Debt Review
-- Documentation
-- ADR
-- Roadmap
-- Quality Gate
-
-### Implementation Engineer (Codex)
-
-Bertanggung jawab terhadap:
-
-- Implementasi kode
-- Refactor
-- Build
-- Compile
-- Menyelesaikan Task
-
----
-
-## Development Workflow
-
-```
-Planning
-
-↓
-
-Documentation
-
-↓
-
-Sprint Planning
-
-↓
-
-Implementation
-
-↓
-
-Review
-
-↓
-
-Sprint Review
-
-↓
-
-Release
-```
-
----
-
-## Documentation Flow
-
-```
-Engineering Handbook
-
-↓
-
-Architecture
-
-↓
-
-Roadmap
-
-↓
-
-Backlog
-
-↓
-
-Sprint
-
-↓
-
-Implementation
-```
-
-Seluruh implementasi harus mengikuti dokumentasi.
-
-Bukan sebaliknya.
+Dokumentasi hanya mendefinisikan role, bukan nama tool.
 
 ---
 
 ## Alternatives
 
-### Single AI Development
+### Tool-based Workflow
 
 Tidak dipilih.
 
-Satu AI harus melakukan seluruh pekerjaan.
-
-Sulit menjaga kualitas engineering sekaligus produktivitas.
+Dokumentasi menjadi bergantung pada vendor tertentu.
 
 ---
 
-### Manual Development Only
+### Single Engineer Workflow
 
 Tidak dipilih.
 
-Tidak memanfaatkan kemampuan AI secara optimal.
+Tidak memberikan pemisahan tanggung jawab yang jelas.
 
 ---
 
@@ -414,73 +444,97 @@ Tidak memanfaatkan kemampuan AI secara optimal.
 
 ### Positive
 
-- Produktivitas meningkat.
-- Review lebih fokus.
-- Arsitektur lebih konsisten.
-- Dokumentasi tetap menjadi sumber kebenaran.
+- Future-proof.
+- Mudah mengganti tool.
+- Tanggung jawab lebih jelas.
+- Workflow lebih konsisten.
 
 ### Negative
 
-- Membutuhkan disiplin agar implementasi tetap mengikuti dokumentasi.
-- Membutuhkan review pada akhir Sprint.
+- Membutuhkan koordinasi antar role.
 
 ---
 
 ## Review
 
-Workflow akan dievaluasi kembali apabila:
-
-- Tool AI berubah.
-- Tim bertambah.
-- Workflow development berubah secara signifikan.
+Dievaluasi apabila struktur tim atau workflow berubah.
 
 ---
 
-# Future ADR
+# ADR Review
 
-ADR berikut akan dibuat ketika diperlukan.
+ADR direview:
 
-- Offline Storage
-- Networking Strategy
-- Authentication Strategy
-- Plugin Architecture
-- CI/CD Pipeline
-- Testing Strategy
-- Code Coverage
-- Release Automation
+- setiap Milestone selesai
+- sebelum Release besar
+- ketika Architecture berubah
+- ketika Workflow berubah
+
+Review memastikan ADR tetap relevan.
 
 ---
 
-# ADR Rules
+# ADR Numbering Policy
 
-Sebelum sebuah perubahan besar diimplementasikan:
+- Nomor ADR bersifat permanen.
+- ADR tidak pernah dihapus.
+- ADR yang tidak berlaku diubah statusnya menjadi **Superseded** atau **Deprecated**.
+- Nomor ADR tidak digunakan kembali.
 
-1. Diskusikan.
-2. Tentukan keputusan.
-3. Tambahkan ADR jika diperlukan.
-4. Implementasikan.
-5. Review pada Sprint Review.
+---
+
+# Related Documents
+
+- 01_ENGINEERING_HANDBOOK.md
+- 02_ARCHITECTURE.md
+- 03_DESIGN_SYSTEM.md
+- 04_ROADMAP.md
+- 09_GIT_WORKFLOW.md
+- 10_BACKLOG.md
+- 11_SPRINT_GUIDE.md
+
+---
+
+# Working Agreement
+
+Engineering Team menyepakati:
+
+- Documentation First
+- Decision Before Implementation
+- Architecture Governance
+- Sprint Based Development
+- Role-based Engineering Workflow
 
 ---
 
 # Revision History
 
+## Checkpoint 001
+
+Initial ADR document.
+
 ## Checkpoint 001.1
 
-### Added
+Added:
 
-- Decision Lifecycle
-- Active ADR Table
-- ADR Rules
 - ADR-014 Sprint-based Development
 - ADR-015 AI-assisted Development Workflow
 
+## Checkpoint 001.2
+
+### Added
+
+- Decision Scope
+- ADR Ownership
+- ADR Governance
+- ADR Status Lifecycle
+- ADR Categories
+- ADR Quality Rule
+- ADR Review
+- ADR Numbering Policy
+- Related Documents
+
 ### Changed
 
-- Workflow engineering mengikuti struktur:
-  Release → Milestone → Sprint → Task → Commit.
-
-- Workflow AI dipisahkan menjadi:
-  Product Owner,
-  Technical Lead,
-  dan Implementation Engineer.
+- ADR-015 diubah menjadi **Role-based Engineering Workflow** agar tidak bergantung pada tool tertentu.
+- Menyesuaikan referensi dokumentasi ke folder `engineering/`.

@@ -8,85 +8,309 @@
 |------|-------|
 | Project | Glass Admin Kit |
 | Document | Git Workflow |
-| Version | Checkpoint 001.1 |
+| Version | Checkpoint 001.2 |
 | Project Version | v0.0.1 |
+| Codename | Foundation |
 | Status | Active Development |
-| Last Updated | 2026-07-01 |
+| Last Updated | 2026-07-02 |
 
 ---
 
 # Purpose
 
-Dokumen ini mendefinisikan workflow pengembangan Glass Admin Kit.
+Dokumen ini mendefinisikan workflow Git resmi Glass Admin Kit.
 
-Tujuan utamanya adalah:
+Tujuan utama:
 
-- menjaga kualitas engineering
-- menjaga histori Git tetap bersih
-- mempermudah review
-- mempermudah rollback
-- menjaga dokumentasi tetap sinkron
-
-Workflow ini dibuat sederhana agar efektif digunakan oleh tim kecil maupun AI-assisted development.
+- menjaga histori project
+- mempermudah kolaborasi
+- menjaga kualitas merge
+- mendukung Sprint Based Development
+- menghasilkan histori engineering yang jelas
 
 ---
 
-# Development Hierarchy
+# Git Workflow Scope
 
-Glass Admin Kit menggunakan hirarki berikut.
+Git Workflow mengatur:
+
+- Branch Strategy
+- Commit Convention
+- Merge Policy
+- Tagging
+- Release
+- Repository History
+
+Git Workflow tidak mengatur:
+
+- Architecture
+- Design System
+- Backlog
+- Sprint Planning
+
+---
+
+# Workflow Philosophy
+
+Git bukan sekadar tempat menyimpan kode.
+
+Git merupakan histori resmi engineering project.
+
+Setiap commit harus menceritakan perubahan yang dilakukan.
+
+Histori Git harus mudah dibaca beberapa tahun kemudian.
+
+---
+
+# Ownership
+
+## Product Owner
+
+Bertanggung jawab terhadap:
+
+- persetujuan Release
+
+---
+
+## Technical Lead
+
+Bertanggung jawab terhadap:
+
+- review
+- merge approval
+- release approval
+- repository quality
+
+---
+
+## Implementation Engineer
+
+Bertanggung jawab terhadap:
+
+- implementasi
+- commit
+- push
+- branch management
+
+---
+
+# Branch Strategy
+
+Repository menggunakan branch berikut.
 
 ```
-Release
+main
 
-↓
+develop
 
-Milestone
+feature/*
 
-↓
+release/*
 
-Sprint
-
-↓
-
-Task
-
-↓
-
-Commit
+hotfix/*
 ```
 
 ---
 
-# Development Flow
+## main
 
-Setiap perubahan mengikuti alur berikut.
+Berisi kode production.
+
+Branch ini harus selalu stabil.
+
+---
+
+## develop
+
+Branch integrasi.
+
+Seluruh feature selesai akan digabungkan ke develop.
+
+---
+
+## feature/*
+
+Digunakan untuk implementasi Sprint.
+
+Contoh.
 
 ```
-Planning
+feature/gak-001-bootstrap
+
+feature/gak-002-theme
+
+feature/gak-008-glass-card
+```
+
+---
+
+## release/*
+
+Digunakan ketika mempersiapkan Release.
+
+Contoh.
+
+```
+release/v0.1.0
+```
+
+---
+
+## hotfix/*
+
+Digunakan untuk perbaikan production.
+
+Contoh.
+
+```
+hotfix/login-crash
+```
+
+---
+
+# Branch Lifecycle
+
+```
+main
 
 ↓
 
-Documentation
+develop
 
 ↓
 
-Sprint Planning
-
-↓
-
-Implementation
-
-↓
-
-Build
-
-↓
-
-Analyze
+feature/gak-001
 
 ↓
 
 Review
+
+↓
+
+Merge
+
+↓
+
+develop
+
+↓
+
+release/v0.1.0
+
+↓
+
+main
+```
+
+---
+
+# Branch Naming
+
+Gunakan format berikut.
+
+Feature.
+
+```
+feature/gak-001-bootstrap
+```
+
+Bug.
+
+```
+bugfix/login
+```
+
+Hotfix.
+
+```
+hotfix/navigation
+```
+
+Release.
+
+```
+release/v0.1.0
+```
+
+---
+
+# Commit Philosophy
+
+Satu commit.
+
+↓
+
+Satu tujuan.
+
+Commit harus dapat dipahami tanpa membaca seluruh project.
+
+---
+
+# Commit Convention
+
+Glass Admin Kit menggunakan Conventional Commits.
+
+Contoh.
+
+```
+feat(theme): implement design tokens
+
+fix(router): prevent redirect loop
+
+refactor(core): simplify responsive engine
+
+docs(architecture): update dependency rules
+
+test(repository): add repository tests
+```
+
+---
+
+# Commit Rules
+
+Commit tidak boleh mencampurkan beberapa perubahan besar.
+
+Hindari.
+
+- feature baru
+- refactor
+- bug fix
+
+dalam satu commit.
+
+---
+
+# Merge Policy
+
+Merge hanya diperbolehkan apabila.
+
+- build berhasil
+- flutter analyze bersih
+- review selesai
+- dokumentasi tetap konsisten
+- tidak ada blocker
+
+---
+
+# Pull Request Checklist
+
+Sebelum merge.
+
+Pastikan.
+
+- [ ] Build berhasil.
+- [ ] flutter analyze bersih.
+- [ ] Test berhasil.
+- [ ] Dokumentasi sinkron.
+- [ ] Code Review selesai.
+- [ ] Tidak ada conflict.
+
+---
+
+# Release Workflow
+
+```
+Sprint
 
 ↓
 
@@ -98,369 +322,7 @@ Merge
 
 ↓
 
-Release
-```
-
-Tidak diperbolehkan melewati tahapan review.
-
----
-
-# Sprint Workflow
-
-Sprint merupakan unit kerja utama.
-
-Setiap Sprint memiliki:
-
-- Goal
-- Scope
-- Deliverables
-- Definition of Done
-- Sprint Review
-
-Sprint dimulai dengan Sprint Planning dan berakhir dengan Sprint Review.
-
----
-
-# Sprint Planning
-
-Sebelum Sprint dimulai, tentukan:
-
-- Sprint Goal
-- Milestone
-- Task yang dikerjakan
-- Deliverables
-- Dependency
-- Risiko
-
-Sprint hanya mengerjakan task yang telah disetujui.
-
----
-
-# Sprint Scope Rule
-
-Sprint harus memiliki ruang lingkup yang jelas.
-
-Contoh:
-
-Sprint 01
-
-Goal
-
-Foundation
-
-Tasks
-
-- GAK-001
-- GAK-002
-- GAK-003
-- GAK-004
-- GAK-005
-- GAK-006
-- GAK-007
-
-Seluruh task harus memiliki tujuan yang sama.
-
----
-
-# Sprint Completion Checklist
-
-Sprint dianggap selesai apabila:
-
-- Semua Task selesai
-- flutter analyze bersih
-- Android Build berhasil
-- Web Build berhasil
-- Dokumentasi sinkron
-- Sprint Review selesai
-- Tidak ada blocker
-
----
-
-# Sprint Review
-
-Setelah Sprint selesai lakukan Sprint Review.
-
-Template:
-
-```
-Sprint
-
-Goal
-
-Completed Tasks
-
-Deliverables
-
-Build Result
-
-Analyze Result
-
-Technical Debt
-
-Lessons Learned
-
-Recommendations
-
-Next Sprint
-```
-
-Sprint Review dilakukan sebelum merge menuju milestone berikutnya.
-
----
-
-# Sprint Retrospective
-
-Setelah Sprint Review, evaluasi:
-
-Apa yang berjalan baik?
-
-Apa yang dapat diperbaiki?
-
-Apakah ada technical debt?
-
-Apakah workflow masih efektif?
-
-Hasil retrospective menjadi masukan Sprint berikutnya.
-
----
-
-# Branch Strategy
-
-Selama fase awal project digunakan strategi sederhana.
-
-```
-main
-```
-
-Selalu berada dalam kondisi stabil.
-
-Untuk pekerjaan baru gunakan:
-
-```
-feature/<name>
-```
-
-Contoh:
-
-```
-feature/theme
-
-feature/responsive
-
-feature/dashboard
-
-feature/glass-card
-```
-
----
-
-# Branch Naming
-
-Gunakan format berikut.
-
-```
-feature/<feature>
-
-fix/<issue>
-
-refactor/<module>
-
-docs/<document>
-
-chore/<task>
-```
-
----
-
-# Commit Strategy
-
-Gunakan Conventional Commits.
-
-```
-feat(scope): message
-
-fix(scope): message
-
-docs(scope): message
-
-refactor(scope): message
-
-style(scope): message
-
-test(scope): message
-
-chore(scope): message
-```
-
----
-
-# Commit Rules
-
-Satu commit hanya memiliki satu tujuan.
-
-Contoh yang baik:
-
-```
-feat(theme): add design tokens
-
-feat(core): add responsive extension
-
-fix(router): resolve nested navigation
-
-docs(roadmap): update sprint planning
-```
-
-Commit seperti berikut tidak diperbolehkan.
-
-```
-fix
-
-update
-
-final
-
-backup
-
-coba
-```
-
----
-
-# Task Workflow
-
-Setiap Task mengikuti alur berikut.
-
-```
-Todo
-
-↓
-
-In Progress
-
-↓
-
-Review
-
-↓
-
-Done
-```
-
-Task tidak boleh melewati status.
-
----
-
-# Build Verification
-
-Sebelum Task dianggap selesai.
-
-Minimal harus lolos:
-
-```
-dart format .
-
-flutter analyze
-
-flutter test (jika tersedia)
-
-flutter build web
-
-flutter build apk
-```
-
----
-
-# Documentation Policy
-
-Dokumentasi mengikuti implementasi.
-
-Perubahan besar wajib memperbarui dokumen terkait.
-
-| Dokumen | Update |
-|----------|--------|
-| Handbook | Perubahan engineering |
-| Architecture | Perubahan arsitektur |
-| Design System | Perubahan design system |
-| Roadmap | Perubahan milestone |
-| Decisions | Keputusan baru |
-| Backlog | Status task |
-| Changelog | Milestone atau Release selesai |
-
----
-
-# Changelog Policy
-
-CHANGELOG diperbarui hanya ketika:
-
-- Milestone selesai
-- Release dibuat
-
-Sprint, Task, dan Commit tidak mengubah CHANGELOG.
-
----
-
-# Code Review
-
-Review dilakukan terhadap:
-
-- Arsitektur
-- Readability
-- Maintainability
-- Performance
-- Design System
-- Responsive
-- Reusability
-
-Review bukan mencari kesalahan developer.
-
-Review bertujuan meningkatkan kualitas project.
-
----
-
-# Review Checklist
-
-Reviewer memastikan:
-
-- Struktur folder benar
-- Naming konsisten
-- Theme digunakan
-- Token digunakan
-- Responsive benar
-- Widget reusable
-- Provider sesuai
-- Repository sesuai
-- Dokumentasi sinkron
-
----
-
-# Merge Policy
-
-Sebelum merge.
-
-Pastikan:
-
-- Analyze bersih
-- Build berhasil
-- Sprint selesai
-- Review selesai
-- Tidak ada blocker
-
----
-
-# Release Workflow
-
-Release mengikuti alur berikut.
-
-```
-Milestone Complete
-
-↓
-
-Sprint Review
-
-↓
-
-Update Documentation
+Milestone
 
 ↓
 
@@ -477,9 +339,15 @@ Release
 
 ---
 
-# Git Tag
+# Tag Policy
 
-Gunakan Semantic Version.
+Tag dibuat hanya setelah.
+
+- Milestone selesai.
+- CHANGELOG diperbarui.
+- Release siap dipublikasikan.
+
+Format.
 
 ```
 v0.0.1
@@ -488,49 +356,184 @@ v0.1.0
 
 v0.5.0
 
+v0.9.0
+
 v1.0.0
 ```
 
 ---
 
-# Hotfix Workflow
+# Repository History
 
-Untuk bug kritis.
+Repository harus memiliki histori yang:
+
+- konsisten
+- mudah dibaca
+- mudah ditelusuri
+- mudah di-review
+
+Histori Git merupakan bagian dari dokumentasi engineering.
+
+---
+
+# Recovery Strategy
+
+Apabila terjadi kesalahan.
+
+Gunakan.
 
 ```
-main
+git revert
+```
+
+Hindari.
+
+```
+git push --force
+```
+
+Force push hanya diperbolehkan pada kondisi darurat dan dengan persetujuan Technical Lead.
+
+---
+
+# Never Rewrite Published History
+
+Commit yang telah dipublikasikan tidak boleh diubah.
+
+Gunakan:
+
+- revert
+- commit baru
+
+Jangan mengubah histori yang telah digunakan anggota tim lain.
+
+---
+
+# Git Anti-pattern
+
+Hindari commit seperti.
+
+```
+update
+
+fix
+
+test
+
+aaaa
+
+123
+```
+
+Gunakan pesan commit yang deskriptif.
+
+---
+
+# Commit Decision Tree
+
+```
+Feature Baru?
 
 ↓
 
-fix/<issue>
+feat
 
 ↓
 
-Review
+Bug Fix?
 
 ↓
 
-Patch Release
-```
+fix
 
-Contoh:
+↓
 
-```
-v0.1.1
+Refactor?
+
+↓
+
+refactor
+
+↓
+
+Documentation?
+
+↓
+
+docs
+
+↓
+
+Testing?
+
+↓
+
+test
+
+↓
+
+Style?
+
+↓
+
+style
+
+↓
+
+Build?
+
+↓
+
+build
+
+↓
+
+CI/CD?
+
+↓
+
+ci
+
+↓
+
+Chore?
+
+↓
+
+chore
 ```
 
 ---
 
-# AI-assisted Workflow
+# Repository Review
 
-Glass Admin Kit menggunakan workflow berikut.
+Repository direview setiap Sprint.
+
+Checklist.
+
+- Branch tetap bersih.
+- Commit mudah dipahami.
+- Merge sesuai workflow.
+- Tag sesuai Release.
+- Tidak ada force push.
+- Dokumentasi sinkron.
+
+---
+
+# Git Workflow Evolution
+
+Perubahan Git Workflow mengikuti.
 
 ```
-Product Owner
+Discussion
 
 ↓
 
-Technical Lead
+ADR
+
+↓
+
+Documentation Update
 
 ↓
 
@@ -539,85 +542,60 @@ Implementation
 ↓
 
 Review
-
-↓
-
-Sprint Review
-
-↓
-
-Release
 ```
 
-Peran:
+---
 
-Product Owner
+# Related Documents
 
-- menentukan prioritas
-- menentukan scope
-
-Technical Lead
-
-- review engineering
-- review architecture
-- sprint planning
-- sprint review
-
-Implementation
-
-- implementasi kode
-- refactor
-- build
+- 01_ENGINEERING_HANDBOOK.md
+- 04_ROADMAP.md
+- 05_CHANGELOG.md
+- 06_DECISIONS.md
+- 10_BACKLOG.md
+- 11_SPRINT_GUIDE.md
 
 ---
 
 # Working Agreement
 
-Seluruh tim menyepakati:
+Engineering Team menyepakati.
 
 - Small Commit Philosophy
-- Documentation First
+- Conventional Commits
+- Review Before Merge
+- Never Rewrite Published History
 - Sprint Based Development
-- Milestone Driven Release
-- Changelog per Milestone
-- Quality over Speed
-
----
-
-# Future Evolution
-
-Workflow dapat berkembang dengan:
-
-- Pull Request Template
-- GitHub Actions
-- Automatic Release
-- Semantic Release
-- Release Notes Generator
-- CI/CD Pipeline
-
-Perubahan workflow harus melalui ADR.
+- Release Through Milestone
 
 ---
 
 # Revision History
 
-## Checkpoint 001.1
+## Checkpoint 001
+
+Initial Git Workflow.
+
+## Checkpoint 001.2
 
 ### Added
 
-- Development Hierarchy
-- Sprint Workflow
-- Sprint Planning
-- Sprint Review
-- Sprint Retrospective
-- Sprint Completion Checklist
-- AI-assisted Workflow
+- Git Workflow Scope
+- Workflow Philosophy
+- Ownership
+- Branch Lifecycle
+- Branch Naming
+- Commit Philosophy
+- Merge Policy
+- Pull Request Checklist
+- Repository Review
+- Recovery Strategy
+- Never Rewrite Published History
+- Git Anti-pattern
+- Commit Decision Tree
+- Git Workflow Evolution
 
 ### Changed
 
-- Workflow direstrukturisasi menjadi:
-  Release → Milestone → Sprint → Task → Commit
-
-- CHANGELOG diperbarui hanya pada Milestone atau Release.
-
-- Sprint menjadi unit kerja utama.
+- Git Workflow berkembang dari panduan penggunaan Git menjadi bagian dari Engineering Workflow.
+- Menyesuaikan referensi dokumentasi ke folder `engineering/`.

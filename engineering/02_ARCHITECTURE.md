@@ -1,279 +1,190 @@
 # Glass Admin Kit
 
-> Architecture Documentation
+> Software Architecture
 
 ---
 
 | Item | Value |
 |------|-------|
 | Project | Glass Admin Kit |
-| Document | Architecture |
-| Version | Checkpoint 001 |
+| Document | Software Architecture |
+| Version | Checkpoint 001.2 |
 | Project Version | v0.0.1 |
 | Codename | Foundation |
 | Status | Active Development |
-| Last Updated | 2026-06-30 |
-
----
-
-# Table of Contents
-
-1. Purpose
-2. Architecture Overview
-3. Guiding Principles
-4. Project Structure
-5. Feature First Architecture
-6. Dependency Rules
-7. Data Flow
-8. Routing Flow
-9. State Management
-10. Shared Components
-11. Responsive Architecture
-12. Theme Architecture
-13. Dependency Injection
-14. Folder Responsibilities
-15. Anti Patterns
-16. Scalability Strategy
-17. Future Evolution
+| Last Updated | 2026-07-02 |
 
 ---
 
 # Purpose
 
-Dokumen ini menjelaskan struktur arsitektur Glass Admin Kit.
+Dokumen ini mendefinisikan arsitektur resmi Glass Admin Kit.
 
-Tujuan utama arsitektur ini adalah:
+Architecture menjadi kontrak engineering yang mengatur:
+
+- struktur project
+- pembagian tanggung jawab
+- arah dependency
+- komunikasi antar layer
+- batas antar modul
+
+Dokumen ini tidak menjelaskan implementasi detail.
+
+Implementasi detail dijelaskan pada:
+
+- Design System
+- Code Style
+- Engineering Handbook
+
+---
+
+# Architecture Goals
+
+Glass Admin Kit dirancang agar:
 
 - mudah dipahami
+- mudah dipelihara
+- mudah diuji
 - mudah dikembangkan
-- scalable
-- tidak over-engineered
-- tetap mengikuti praktik Flutter modern
+- mudah dipisahkan menjadi package bila diperlukan
 
-Glass Admin Kit **tidak menggunakan Clean Architecture penuh** karena dianggap terlalu kompleks untuk kebutuhan framework UI.
+---
 
-Sebagai gantinya, project menggunakan **Feature First Architecture**.
+# Architecture Principles
+
+Seluruh arsitektur mengikuti prinsip berikut.
+
+## Feature First
+
+Project dibagi berdasarkan feature.
+
+Bukan berdasarkan layer global.
+
+---
+
+## High Cohesion
+
+Seluruh file yang saling berhubungan berada dalam feature yang sama.
+
+---
+
+## Low Coupling
+
+Feature tidak bergantung pada feature lain.
+
+Komunikasi dilakukan melalui Core atau Shared.
+
+---
+
+## Composition over Inheritance
+
+Lebih mengutamakan komposisi widget dibanding pewarisan.
+
+---
+
+## Single Responsibility
+
+Setiap class memiliki satu tanggung jawab utama.
+
+---
+
+## Dependency Direction
+
+Dependency selalu mengarah ke bawah.
+
+Core tidak boleh bergantung pada Feature.
+
+Feature tidak boleh saling bergantung.
 
 ---
 
 # Architecture Overview
 
 ```
-Presentation
+Application
 
 ↓
 
-Riverpod Provider
+Features
 
 ↓
 
-Repository
+Core
 
 ↓
 
-Data Source (Mock / REST API)
-
-↓
-
-Model
-```
-
-Setiap layer hanya mengetahui layer di bawahnya.
-
-Tidak diperbolehkan melakukan akses lintas layer.
-
----
-
-# Guiding Principles
-
-## 1. Feature First
-
-Seluruh kode dikelompokkan berdasarkan feature.
-
-Bukan berdasarkan jenis file.
-
-Contoh:
-
-```
-features/
-
-    dashboard/
-
-    users/
-
-    settings/
-```
-
-Bukan:
-
-```
-pages/
-
-widgets/
-
-repositories/
-
-providers/
+Shared Resources
 ```
 
 ---
 
-## 2. Modular
+# Layer Responsibility
 
-Setiap feature harus dapat berkembang secara independen.
+## App
 
-Idealnya sebuah feature dapat dipindahkan menjadi package tanpa perubahan besar.
+Bertanggung jawab terhadap:
 
----
+- bootstrap
+- lifecycle
+- routing
+- application initialization
 
-## 3. Low Coupling
-
-Feature tidak boleh saling bergantung secara langsung.
-
-Jika terdapat kode yang digunakan bersama, pindahkan ke:
-
-```
-core/
-
-atau
-
-shared/
-```
+Tidak mengandung business logic.
 
 ---
 
-## 4. High Cohesion
+## Features
 
-Seluruh file dalam satu feature memiliki tanggung jawab yang sama.
+Setiap feature bersifat independen.
 
----
+Feature berisi:
 
-# Project Structure
+- pages
+- widgets
+- providers
+- repositories
+- models
 
-```
-lib/
-
-├── app/
-│
-├── core/
-│
-├── features/
-│
-├── shared/
-│
-└── main.dart
-```
+Feature tidak boleh mengetahui implementasi feature lain.
 
 ---
 
-# app
+## Core
 
-Berisi konfigurasi aplikasi.
+Core merupakan fondasi project.
 
-```
-app/
-
-    app.dart
-
-    bootstrap.dart
-
-    router.dart
-```
-
-Tanggung jawab:
+Berisi:
 
 - Theme
-- Router
-- Initialization
-- App Lifecycle
+- Responsive
+- Services
+- Extensions
+- Tokens
+- Utilities
+- Reusable Widgets
 
-Tidak boleh berisi business logic.
+Core dapat digunakan oleh seluruh feature.
 
----
-
-# core
-
-Berisi seluruh fondasi project.
-
-```
-core/
-
-    constants/
-
-    extensions/
-
-    responsive/
-
-    services/
-
-    theme/
-
-    utils/
-
-    widgets/
-```
-
-Seluruh feature boleh mengakses core.
-
-Core **tidak boleh** mengakses feature.
+Core tidak boleh bergantung pada feature.
 
 ---
 
-# features
+## Shared
 
-Seluruh business feature berada di sini.
+Shared digunakan apabila resource digunakan oleh lebih dari satu feature.
 
 Contoh:
 
-```
-dashboard/
-
-users/
-
-products/
-
-settings/
-
-auth/
-```
-
-Setiap feature memiliki struktur yang konsisten.
-
-```
-dashboard/
-
-    models/
-
-    repositories/
-
-    providers/
-
-    pages/
-
-    widgets/
-```
-
----
-
-# shared
-
-Digunakan jika terdapat sesuatu yang digunakan lintas feature tetapi bukan bagian dari core.
-
-Contoh:
-
-```
-shared/
-
-    models/
-
-    enums/
-
-    mixins/
-```
+- enums
+- models
+- mixins
+- shared extensions
 
 ---
 
 # Dependency Rules
+
+Dependency yang diperbolehkan:
 
 ```
 Feature
@@ -281,9 +192,17 @@ Feature
 ↓
 
 Core
-
-✓ Allowed
 ```
+
+```
+Feature
+
+↓
+
+Shared
+```
+
+Dependency yang tidak diperbolehkan:
 
 ```
 Feature A
@@ -291,85 +210,51 @@ Feature A
 ↓
 
 Feature B
-
-✗ Not Allowed
 ```
 
-Jika dua feature membutuhkan kode yang sama, pindahkan ke:
+```
+Core
+
+↓
+
+Feature
+```
 
 ```
-shared/
+Shared
 
-atau
+↓
 
-core/
+Feature
 ```
 
 ---
 
-# Data Flow
-
-Glass Admin Kit menggunakan alur data satu arah.
+# Feature Structure
 
 ```
-UI
+feature/
 
-↓
+models/
 
-Provider
+repositories/
 
-↓
+providers/
 
-Repository
+pages/
 
-↓
-
-Data Source
-
-↓
-
-Model
+widgets/
 ```
 
-UI **tidak pernah** memanggil repository secara langsung.
-
-Repository **tidak pernah** mengetahui UI.
-
----
-
-# Routing
-
-Routing menggunakan GoRouter.
-
-```
-GoRouter
-
-↓
-
-Shell Route
-
-↓
-
-Feature Page
-```
-
-Seluruh route didefinisikan di:
-
-```
-app/router.dart
-```
-
-Feature hanya menyediakan page.
-
-Feature tidak mengatur routing.
+Setiap feature memiliki struktur yang sama.
 
 ---
 
 # State Management
 
-Menggunakan Riverpod.
+State Management menggunakan Riverpod.
 
-Flow:
+Alur data:
 
 ```
 Repository
@@ -380,311 +265,212 @@ Provider
 
 ↓
 
-UI
+Widget
 ```
 
-Provider menjadi satu-satunya pintu masuk state.
-
-Widget tidak boleh menyimpan business state.
+Widget tidak boleh mengakses repository secara langsung.
 
 ---
 
-# Shared Components
+# Routing
 
-Reusable widget ditempatkan pada:
+Seluruh routing menggunakan GoRouter.
 
-```
-core/widgets/
-```
+Routing hanya berada pada layer App.
 
-Contoh:
-
-```
-GlassCard
-
-GlassButton
-
-GlassSidebar
-
-GlassSection
-
-GlassScaffold
-```
-
-Widget tersebut tidak mengetahui business logic.
-
----
-
-# Responsive Architecture
-
-Responsive merupakan bagian dari arsitektur.
-
-Bukan tambahan.
-
-Seluruh layout menggunakan:
-
-```
-context.responsive
-```
-
-Contoh:
-
-```dart
-context.responsive.isDesktop
-
-context.responsive.columns
-
-context.responsive.contentWidth
-```
-
-Tidak diperbolehkan:
-
-```dart
-MediaQuery.of(context)
-```
-
-langsung di setiap page.
-
-MediaQuery hanya boleh digunakan di layer responsive.
+Feature hanya menyediakan Page.
 
 ---
 
 # Theme Architecture
 
-```
-Material Theme
+Seluruh tampilan menggunakan Theme.
 
-↓
+Widget tidak boleh menggunakan warna hardcoded.
 
-AppTheme
+Seluruh warna berasal dari:
 
-↓
-
-GlassTheme
-
-↓
-
-Reusable Widget
-
-↓
-
-Page
-```
-
-Seluruh widget mengambil style dari Theme.
-
-Tidak boleh menentukan warna sendiri.
+- Theme
+- Theme Extension
+- Design Token
 
 ---
 
-# Dependency Injection
+# Responsive Architecture
 
-Pada tahap awal project,
+Responsive merupakan bagian dari Core.
 
-Riverpod digunakan sebagai dependency injection sederhana.
+UI menggunakan abstraction.
 
-Repository diberikan melalui Provider.
+Gunakan:
+
+```
+context.responsive
+```
+
+Hindari penggunaan MediaQuery secara langsung pada Page.
+
+---
+
+# Design Tokens
+
+Seluruh nilai visual berasal dari Design Token.
 
 Contoh:
 
-```
-DashboardRepository
+- spacing
+- radius
+- opacity
+- blur
+- elevation
+- typography
 
-↓
-
-dashboardRepositoryProvider
-```
-
-UI hanya mengenal Provider.
-
----
-
-# Folder Responsibilities
-
-## models
-
-Berisi immutable data model.
+Magic number tidak diperbolehkan.
 
 ---
 
-## repositories
+# Reusable Component Strategy
 
-Mengelola sumber data.
+Reusable component berada pada Core.
 
-Tidak mengetahui UI.
+Contoh:
 
----
+- GlassCard
+- GlassButton
+- GlassSidebar
+- GlassDialog
 
-## providers
-
-Menghubungkan repository dengan UI.
-
----
-
-## pages
-
-Screen utama.
+Widget yang digunakan lebih dari satu feature harus dipindahkan ke Core.
 
 ---
 
-## widgets
+# Architecture Governance
 
-Widget khusus feature.
+Perubahan arsitektur tidak boleh dilakukan secara langsung.
 
----
-
-# Layer Responsibility Matrix
-
-| Layer | Responsibility |
-|--------|----------------|
-| app | Bootstrap |
-| core | Foundation |
-| shared | Shared Resource |
-| feature | Business Feature |
-| page | UI |
-| provider | State |
-| repository | Data |
-| model | Immutable Data |
-
----
-
-# Anti Patterns
-
-Berikut beberapa hal yang **tidak diperbolehkan**.
-
----
-
-## Massive Widget
-
-Widget ribuan baris.
-
-Pecah menjadi widget kecil.
-
----
-
-## Massive Provider
-
-Provider melakukan semua hal.
-
-Pisahkan responsibility.
-
----
-
-## Circular Dependency
-
-Feature saling mengakses.
-
-Tidak diperbolehkan.
-
----
-
-## Hardcoded Theme
-
-```dart
-Colors.blue
-```
-
-Tidak diperbolehkan.
-
----
-
-## Magic Number
-
-```dart
-padding: EdgeInsets.all(17)
-```
-
-Tidak diperbolehkan.
-
-Gunakan token.
-
----
-
-## Business Logic di Widget
-
-Widget hanya bertanggung jawab terhadap UI.
-
----
-
-# Scalability Strategy
-
-Saat project berkembang,
-
-feature baru cukup ditambahkan ke:
+Workflow yang digunakan:
 
 ```
-features/
+Discussion
 
-    finance/
+↓
 
-    inventory/
+ADR
 
-    reports/
+↓
 
-    notification/
+Architecture Update
+
+↓
+
+Implementation
+
+↓
+
+Review
 ```
 
-Tanpa mengubah feature lama.
+Architecture selalu menjadi acuan implementasi.
 
 ---
 
-# Future Evolution
+# Architecture Ownership
 
-Target arsitektur:
+Architecture dimiliki oleh Engineering Team.
 
-Phase 1
+Seluruh anggota Engineering Team bertanggung jawab menjaga konsistensi arsitektur.
 
-Foundation
-
-↓
-
-Phase 2
-
-Reusable Components
-
-↓
-
-Phase 3
-
-Analytics Dashboard
-
-↓
-
-Phase 4
-
-Authentication
-
-↓
-
-Phase 5
-
-REST API
-
-↓
-
-Phase 6
-
-Offline Support
-
-↓
-
-Phase 7
-
-Plugin Architecture
+Apabila implementasi membutuhkan perubahan struktur, dependency, atau responsibility, perubahan tersebut harus melalui ADR.
 
 ---
 
-# Architecture Checklist
+# Architecture Review
 
-Sebelum merge sebuah feature:
+Architecture direview pada akhir setiap Sprint.
 
-- Struktur folder konsisten
-- Tidak ada circular dependency
-- Provider tidak mengetahui UI
-- Repository tidak mengetahui Widget
-- Widget tidak mengetahui Data Source
-- Theme menggunakan Design Token
-- Responsive menggunakan Responsive Engine
+Checklist review:
+
+- Struktur folder tetap konsisten.
+- Dependency sesuai aturan.
+- Tidak ada circular dependency.
+- Feature tetap independen.
+- Core tetap bersih.
+- Shared tidak berkembang menjadi dumping ground.
+- Tidak ada shortcut yang melanggar arsitektur.
+
+Temuan Architecture Review menjadi masukan untuk Sprint berikutnya.
+
+---
+
+# Architecture Evolution
+
+Architecture diperbolehkan berkembang.
+
+Namun seluruh perubahan mengikuti alur berikut.
+
+```
+Discussion
+
+↓
+
+ADR
+
+↓
+
+Architecture Update
+
+↓
+
+Implementation
+
+↓
+
+Sprint Review
+```
+
+Perubahan arsitektur harus memiliki alasan yang jelas dan terdokumentasi.
+
+---
+
+# Architecture Quality Attributes
+
+Arsitektur dinilai berdasarkan:
+
+- Readability
+- Maintainability
+- Scalability
+- Testability
+- Reusability
+- Consistency
+- Simplicity
+
+---
+
+# Future Architecture
+
+Seiring perkembangan project, arsitektur dapat diperluas dengan:
+
+- Plugin Architecture
+- Module System
+- Package Extraction
+- Offline First Strategy
+- Multi Platform Optimization
+
+Perubahan tersebut harus melalui ADR.
+
+---
+
+# Working Agreement
+
+Engineering Team menyepakati:
+
+- Feature First Architecture
+- Low Coupling
+- High Cohesion
+- Documentation First
+- Architecture First
+- Dependency Direction
+- Sprint Based Development
 
 ---
 
@@ -692,9 +478,21 @@ Sebelum merge sebuah feature:
 
 ## Checkpoint 001
 
-- Initial Feature First Architecture
-- Initial Dependency Rules
-- Initial Data Flow
-- Initial State Management Strategy
-- Initial Routing Strategy
-- Initial Scalability Plan
+Initial Software Architecture.
+
+## Checkpoint 001.2
+
+### Added
+
+- Architecture Scope
+- Architecture Governance
+- Architecture Ownership
+- Architecture Review
+- Architecture Evolution
+- Architecture Quality Attributes
+
+### Changed
+
+- Mengganti istilah "Developer" menjadi "Engineering Team".
+- Menyesuaikan workflow dengan Sprint Based Development.
+- Menyesuaikan referensi dokumentasi ke folder `engineering/`.

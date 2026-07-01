@@ -7,67 +7,88 @@
 | Item | Value |
 |------|-------|
 | Project | Glass Admin Kit |
-| Document | Code Style |
-| Version | Checkpoint 001 |
+| Document | Code Style Guide |
+| Version | Checkpoint 001.2 |
 | Project Version | v0.0.1 |
 | Codename | Foundation |
 | Status | Active Development |
-| Last Updated | 2026-06-30 |
+| Last Updated | 2026-07-02 |
 
 ---
 
 # Purpose
 
-Dokumen ini mendefinisikan standar penulisan kode untuk seluruh Glass Admin Kit.
+Dokumen ini mendefinisikan standar penulisan kode Glass Admin Kit.
 
-Tujuannya adalah:
+Tujuan utama:
 
-- Konsisten
-- Mudah dibaca
-- Mudah direview
-- Mudah dirawat
-- Mudah dikembangkan
+- meningkatkan readability
+- menjaga konsistensi
+- mempermudah review
+- mempermudah maintenance
+- mempermudah kolaborasi manusia dan AI
 
-Code style adalah bagian dari kualitas engineering.
-
----
-
-# Core Principles
-
-Seluruh kode mengikuti prinsip berikut.
-
-- Readability over cleverness
-- Explicit over implicit
-- Composition over inheritance
-- Small file over large file
-- Const whenever possible
-- Reusable before duplicate
+Code Style berlaku untuk seluruh source code project.
 
 ---
 
-# Formatting
+# Code Style Scope
 
-Gunakan formatter bawaan Dart.
+Code Style mengatur:
 
-```
-dart format .
-```
+- naming
+- formatting
+- file organization
+- widget style
+- readability
+- complexity
+- comments
+- TODO
+- error handling
 
-Tidak diperbolehkan melakukan formatting manual yang bertentangan dengan formatter.
+Code Style **tidak mengatur**:
+
+- architecture
+- design system
+- backlog
+- roadmap
 
 ---
 
-# Linter
+# Philosophy
 
-Seluruh warning harus dianggap sebagai bug.
+Glass Admin Kit mengikuti prinsip berikut.
 
-Target:
+> Code is written for humans first.
 
-```
-flutter analyze
-```
+Compiler hanya membutuhkan kode yang benar.
 
-harus bersih.
+Engineering Team membutuhkan kode yang mudah dipahami.
+
+Readability selalu lebih penting daripada kepintaran implementasi.
+
+---
+
+# Ownership
+
+Engineering Team bertanggung jawab menjaga konsistensi Code Style.
+
+Reviewer memastikan seluruh perubahan mengikuti dokumen ini.
+
+Implementation Engineer mengikuti aturan yang telah ditetapkan.
+
+---
+
+# General Principles
+
+Seluruh implementasi mengikuti prinsip berikut.
+
+- sederhana
+- konsisten
+- eksplisit
+- mudah dibaca
+- mudah diuji
+- mudah dirawat
 
 ---
 
@@ -81,14 +102,6 @@ Gunakan:
 snake_case
 ```
 
-Contoh:
-
-```
-dashboard
-user_profile
-glass_widgets
-```
-
 ---
 
 ## File
@@ -99,581 +112,463 @@ Gunakan:
 snake_case.dart
 ```
 
-Contoh:
-
-```
-dashboard_page.dart
-glass_card.dart
-app_theme.dart
-```
-
 ---
 
 ## Class
 
-Gunakan PascalCase.
+Gunakan:
 
 ```
-DashboardPage
-
-GlassCard
-
-DashboardRepository
+PascalCase
 ```
 
 ---
 
 ## Variable
 
-Gunakan camelCase.
+Gunakan:
 
 ```
-currentUser
-
-isLoading
-
-selectedIndex
+camelCase
 ```
 
 ---
 
 ## Constant
 
-Gunakan lowerCamelCase untuk konstanta Dart.
+Gunakan:
 
 ```
-defaultPadding
-
-animationDuration
+camelCase
 ```
 
-Untuk design token, gunakan nama statis di dalam kelas.
+contoh
 
 ```dart
-AppSpacing.md
-AppRadius.lg
-AppBlur.sm
+const defaultPadding = 16;
+```
+
+---
+
+## Private Member
+
+Gunakan prefix.
+
+```dart
+_myVariable
+```
+
+---
+
+# File Naming
+
+Provider
+
+```
+user_provider.dart
+```
+
+Repository
+
+```
+user_repository.dart
+```
+
+Model
+
+```
+user_model.dart
+```
+
+Service
+
+```
+auth_service.dart
+```
+
+Extension
+
+```
+context_extension.dart
 ```
 
 ---
 
 # Import Order
 
-Urutan import wajib.
+Urutan import.
 
-1.
+```
+Dart SDK
+
+↓
 
 Flutter SDK
 
-2.
+↓
 
-Package
-
-3.
-
-Core
-
-4.
-
-Shared
-
-5.
-
-Feature
-
-6.
-
-Relative
-
-Contoh:
-
-```dart
-import 'package:flutter/material.dart';
-
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-
-import 'package:glass_admin_kit/core/theme/theme.dart';
-
-import '../../widgets/dashboard_card.dart';
-```
-
----
-
-# Widget Rules
-
-Widget hanya memiliki satu tanggung jawab.
-
-Jika widget mulai sulit dibaca,
-
-pecah menjadi widget baru.
-
----
-
-# Widget Size
-
-Panduan:
-
-| Widget | Recommended |
-|---------|------------:|
-| Widget | <200 lines |
-| Page | <300 lines |
-
-Ini bukan aturan mutlak,
-
-tetapi indikator untuk refactor.
-
----
-
-# Constructor
-
-Selalu gunakan:
-
-```dart
-const DashboardPage({
-  super.key,
-});
-```
-
-Gunakan trailing comma.
-
----
-
-# Build Method
-
-Urutan:
-
-```dart
-constructor
+Third Party
 
 ↓
 
-fields
+Project Package
 
 ↓
 
-build()
-
-↓
-
-private widget
-
-↓
-
-helper method
+Relative Import
 ```
+
+Gunakan satu baris kosong di antara setiap kelompok.
 
 ---
 
-# Private Widget
+# Widget Style
 
-Gunakan private widget jika hanya digunakan dalam satu file.
-
-```dart
-class _Header extends StatelessWidget {}
-```
-
-Jika digunakan lebih dari satu file,
-
-pindahkan ke folder widgets.
-
----
-
-# Stateless First
-
-Prioritas:
+Prioritaskan.
 
 ```
 StatelessWidget
 ```
 
-↓
+Gunakan StatefulWidget hanya apabila benar-benar diperlukan.
 
-```
-ConsumerWidget
-```
-
-↓
-
-```
-StatefulWidget
-```
-
-↓
-
-```
-ConsumerStatefulWidget
-```
-
-Gunakan stateful hanya jika benar-benar diperlukan.
+Component harus kecil dan fokus pada satu tanggung jawab.
 
 ---
 
-# Riverpod Guidelines
+# Readability Rules
 
-Provider adalah satu-satunya pintu masuk state.
+Nama harus menjelaskan maksud.
 
-UI tidak boleh memanggil repository secara langsung.
-
-Contoh:
-
-```
-Repository
-
-↓
-
-Provider
-
-↓
-
-Widget
-```
-
----
-
-## Provider Naming
+Baik.
 
 ```dart
-dashboardProvider
-
-userProvider
-
-settingsProvider
+final primaryColor = ...
 ```
 
-Repository:
+Kurang baik.
 
 ```dart
-dashboardRepositoryProvider
+final c = ...
 ```
-
-State notifier:
-
-```dart
-dashboardControllerProvider
-```
-
-Gunakan suffix yang konsisten.
 
 ---
 
-# Repository Rules
+Baik.
 
-Repository bertugas mengambil data.
+```dart
+if (isAuthenticated)
+```
 
-Repository tidak mengetahui:
+Kurang baik.
 
-- Widget
-- BuildContext
-- Theme
-
-Repository hanya mengenal data.
+```dart
+if (ok)
+```
 
 ---
 
-# Model Rules
+Hindari singkatan yang tidak umum.
 
-Model harus immutable.
+---
+
+# Const & Final
 
 Gunakan:
 
-```dart
+```
 const
 ```
 
-Jika memungkinkan.
-
-Model tidak memiliki business logic.
-
----
-
-# Extension Rules
-
-Gunakan extension jika:
-
-- meningkatkan keterbacaan
-- digunakan di banyak tempat
-
-Contoh:
-
-```dart
-context.colorScheme
-
-context.textTheme
-
-context.responsive
-```
-
-Jangan membuat extension yang hanya dipakai satu kali.
-
----
-
-# Utility Rules
-
-Utility harus bersifat stateless.
-
-Tidak menyimpan state global.
-
-Jika utility mulai membutuhkan konfigurasi,
-
-ubah menjadi service.
-
----
-
-# Service Rules
-
-Service digunakan untuk:
-
-- Local Storage
-- API Client
-- Logger
-- Analytics
-
-Service tidak mengetahui UI.
-
----
-
-# Theme Rules
-
-Dilarang menggunakan:
-
-```dart
-Colors.blue
-
-Colors.red
-
-Colors.white
-```
+apabila memungkinkan.
 
 Gunakan:
 
-```dart
-context.colorScheme.primary
+```
+final
 ```
 
-atau
+untuk seluruh object yang tidak berubah.
 
-```dart
-GlassTheme.of(context)
+Hindari penggunaan:
+
+```
+var
+```
+
+apabila tipe sudah jelas.
+
+---
+
+# Complexity Rules
+
+Function.
+
+Maksimum.
+
+40 baris.
+
+---
+
+Widget.
+
+Maksimum.
+
+150 baris.
+
+---
+
+Nesting.
+
+Maksimum.
+
+3 level.
+
+---
+
+Apabila melebihi.
+
+Lakukan refactor.
+
+---
+
+# Component Composition
+
+Lebih pilih.
+
+```
+Small Component
+
+↓
+
+Compose
+```
+
+Daripada.
+
+```
+Large Component
+
+↓
+
+Many Responsibilities
 ```
 
 ---
 
-# Design Token Rules
+# Comment Policy
 
-Seluruh angka visual berasal dari token.
+Komentar menjelaskan:
 
-Benar:
+WHY
+
+Bukan.
+
+WHAT
+
+Contoh yang baik.
 
 ```dart
-AppSpacing.lg
+// Delay diperlukan untuk menunggu animasi selesai.
 ```
 
-Salah:
+Contoh yang buruk.
 
 ```dart
-SizedBox(height: 19)
-```
-
----
-
-# Responsive Rules
-
-Jangan menggunakan:
-
-```dart
-MediaQuery.of(context)
-```
-
-langsung pada page.
-
-Gunakan:
-
-```dart
-context.responsive
-```
-
----
-
-# Async Rules
-
-Gunakan async/await.
-
-Hindari callback bertingkat.
-
-Contoh:
-
-✔
-
-```dart
-final users = await repository.getUsers();
-```
-
----
-
-# Error Handling
-
-Jangan menelan exception.
-
-Salah:
-
-```dart
-catch (_) {}
-```
-
-Benar:
-
-- log error
-- tampilkan feedback
-- atau rethrow jika diperlukan
-
----
-
-# Comments
-
-Komentar menjelaskan **alasan**, bukan **apa**.
-
-Buruk:
-
-```dart
-// Increment counter
+// Increment counter.
 counter++;
 ```
 
-Baik:
-
-```dart
-// Reset counter karena sesi pengguna telah berakhir.
-counter = 0;
-```
-
----
-
-# DartDoc
-
-Public API wajib memiliki DartDoc.
-
-Contoh:
-
-```dart
-/// Displays a reusable glass card.
-///
-/// Used across dashboard and settings pages.
-class GlassCard extends StatelessWidget {}
-```
+Kode yang baik tidak membutuhkan komentar untuk menjelaskan hal yang sudah jelas.
 
 ---
 
 # TODO Policy
 
-Gunakan format:
+Gunakan format.
+
+```
+TODO(AR):
+```
+
+atau.
+
+```
+TODO(GAK-021):
+```
+
+Jangan menggunakan.
+
+```
+TODO
+```
+
+tanpa identitas.
+
+TODO harus dapat ditelusuri.
+
+---
+
+# Error Handling
+
+Jangan mengabaikan exception.
+
+Tidak diperbolehkan.
 
 ```dart
-// TODO(aji): Implement pagination.
+catch (e) {}
 ```
 
-Tidak diperbolehkan:
+Gunakan.
+
+- log
+- wrap
+- rethrow bila diperlukan
+
+Error harus ditangani secara eksplisit.
+
+---
+
+# Responsive Style
+
+Gunakan abstraction.
+
+```
+context.responsive
+```
+
+Hindari penggunaan MediaQuery secara langsung pada Page.
+
+---
+
+# Theme Usage
+
+Seluruh warna berasal dari Theme.
+
+Tidak diperbolehkan.
 
 ```dart
-// TODO
+Colors.red
 ```
 
-Tanpa penanggung jawab.
-
----
-
-# Magic Numbers
-
-Hindari.
-
-Gunakan token atau constant.
-
----
-
-# Boolean Naming
-
-Gunakan:
-
-```
-isLoading
-
-hasError
-
-canEdit
-
-shouldRefresh
-```
-
-Hindari:
-
-```
-loading
-
-error
-
-refresh
-```
-
----
-
-# Enum Naming
-
-Gunakan noun.
+Gunakan.
 
 ```dart
-UserRole
-
-ThemeModeType
-
-SidebarState
+context.colorScheme.error
 ```
 
----
-
-# File Organization
-
-Urutan dalam file:
-
-1. Imports
-2. Constants
-3. Class
-4. Constructor
-5. Fields
-6. Build
-7. Private methods
-8. Private widgets
+atau Theme Extension.
 
 ---
 
-# Golden Rule
+# Design Token Usage
 
-Saat membuka sebuah file, developer harus dapat memahami:
+Gunakan Design Token.
 
-- tujuan file
-- tanggung jawab file
-- alur eksekusi
+Contoh.
 
-dalam kurang dari lima menit.
+```
+AppSpacing.md
 
-Jika tidak,
+AppRadius.lg
 
-kemungkinan file terlalu kompleks.
+AppBlur.md
+```
+
+Magic number tidak diperbolehkan.
+
+---
+
+# Linter Wins
+
+Apabila terjadi perbedaan pendapat mengenai style.
+
+Ikuti aturan linter.
+
+Konsistensi lebih penting daripada preferensi pribadi.
 
 ---
 
 # Code Review Checklist
 
-Sebelum merge:
+Reviewer memastikan.
 
-- [ ] Flutter Analyze bersih
-- [ ] Tidak ada duplicate code
-- [ ] Menggunakan Design Token
-- [ ] Menggunakan Theme
-- [ ] Responsive
-- [ ] Const jika memungkinkan
-- [ ] Provider digunakan dengan benar
-- [ ] Repository tidak mengetahui UI
-- [ ] Widget memiliki satu tanggung jawab
-- [ ] Dokumentasi diperbarui bila diperlukan
+- Naming benar.
+- Import benar.
+- Const digunakan.
+- Final digunakan.
+- Theme digunakan.
+- Token digunakan.
+- Responsive benar.
+- Complexity sesuai.
+- Tidak ada dead code.
+- Tidak ada magic number.
+
+---
+
+# Golden Rules
+
+1. Readability over cleverness.
+
+2. Simplicity over complexity.
+
+3. Reusability over duplication.
+
+4. Composition over inheritance.
+
+5. Consistency over personal preference.
+
+---
+
+# Evolution
+
+Perubahan Code Style mengikuti.
+
+```
+Discussion
+
+↓
+
+Proposal
+
+↓
+
+Documentation Update
+
+↓
+
+Implementation
+
+↓
+
+Review
+```
+
+Code Style tidak berubah melalui implementasi langsung.
+
+---
+
+# Related Documents
+
+- 01_ENGINEERING_HANDBOOK.md
+- 02_ARCHITECTURE.md
+- 03_DESIGN_SYSTEM.md
+- 07_PROJECT_STRUCTURE.md
+- 09_GIT_WORKFLOW.md
+
+---
+
+# Working Agreement
+
+Engineering Team menyepakati.
+
+- Readability First
+- Small Component Philosophy
+- Design Token First
+- Theme Driven UI
+- Responsive by Default
+- Linter Wins
+- Continuous Improvement
 
 ---
 
@@ -681,9 +576,27 @@ Sebelum merge:
 
 ## Checkpoint 001
 
-- Initial coding standards
-- Riverpod guidelines
-- Widget guidelines
-- Repository guidelines
-- Theme guidelines
-- Review checklist
+Initial Code Style Guide.
+
+## Checkpoint 001.2
+
+### Added
+
+- Code Style Scope
+- Philosophy
+- Ownership
+- Readability Rules
+- Complexity Rules
+- Comment Policy
+- TODO Policy
+- Error Handling
+- Linter Wins
+- Golden Rules
+- Code Review Checklist
+- Evolution
+
+### Changed
+
+- Mengganti istilah "Developer" menjadi "Engineering Team".
+- Menyesuaikan referensi dokumentasi ke folder `engineering/`.
+- Code Style difokuskan pada aturan yang objektif dan dapat diukur.

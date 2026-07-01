@@ -7,47 +7,112 @@
 | Item | Value |
 |------|-------|
 | Project | Glass Admin Kit |
-| Document | Sprint Guide |
-| Version | Checkpoint 001.1 |
+| Document | Sprint Execution Guide |
+| Version | Checkpoint 001.2 |
 | Project Version | v0.0.1 |
+| Codename | Foundation |
 | Status | Active Development |
-| Last Updated | 2026-07-01 |
+| Last Updated | 2026-07-02 |
 
 ---
 
 # Purpose
 
-Dokumen ini menjelaskan bagaimana Sprint dijalankan pada Glass Admin Kit.
+Sprint Guide menjelaskan bagaimana Sprint dijalankan pada Glass Admin Kit.
 
-Tujuan utama:
+Dokumen ini menjadi panduan operasional seluruh Engineering Team dalam merencanakan, mengeksekusi, mereview, dan menutup Sprint.
 
-- menjaga konsistensi workflow
-- menjaga kualitas engineering
-- mempermudah kolaborasi manusia dan AI
-- memastikan setiap Sprint menghasilkan deliverable yang jelas
-
-Sprint Guide merupakan panduan operasional.
-
-Seluruh Sprint mengikuti dokumen ini.
+Sprint Guide tidak menjelaskan arsitektur ataupun implementasi detail.
 
 ---
 
-# Engineering Philosophy
+# Sprint Guide Scope
 
-Glass Admin Kit dibangun berdasarkan prinsip:
+Sprint Guide mengatur:
 
-> Built with craftsmanship, not haste.
+- Sprint Planning
+- Sprint Execution
+- Sprint Review
+- Sprint Hardening
+- Sprint Closing
+- Sprint Report
+- Quality Gate
 
-Sprint bukan perlombaan menyelesaikan task.
+Sprint Guide tidak mengatur:
 
-Sprint adalah proses menghasilkan software yang berkualitas.
+- Roadmap
+- Architecture
+- Design System
+- Git Workflow
+
+---
+
+# Sprint Philosophy
+
+Glass Admin Kit mengikuti prinsip.
+
+> Deliver capability, not just completed tasks.
+
+Sprint bukan perlombaan menyelesaikan checklist.
+
+Sprint menghasilkan capability yang dapat digunakan.
+
+---
+
+# Sprint Ownership
+
+## Product Owner
+
+Bertanggung jawab terhadap.
+
+- Sprint Goal
+- Priority
+- Scope
+- Sprint Approval
+
+---
+
+## Technical Lead
+
+Bertanggung jawab terhadap.
+
+- Sprint Planning
+- Architecture Review
+- Quality Gate
+- Sprint Review
+- Hardening Decision
+
+---
+
+## Implementation Engineer
+
+Bertanggung jawab terhadap.
+
+- Sprint Execution
+- Build
+- Testing
+- Sprint Summary
+
+---
+
+## Reviewer
+
+Bertanggung jawab terhadap.
+
+- Validasi hasil Sprint
+- Code Review
+- Quality Review
 
 ---
 
 # Sprint Lifecycle
 
 ```
-Backlog
+Roadmap
+
+↓
+
+Product Backlog
 
 ↓
 
@@ -55,7 +120,11 @@ Sprint Planning
 
 ↓
 
-Implementation
+Sprint Backlog
+
+↓
+
+Sprint Execution
 
 ↓
 
@@ -63,217 +132,110 @@ Verification
 
 ↓
 
-Review
-
-↓
-
 Sprint Review
 
 ↓
 
+Sprint Hardening (Optional)
+
+↓
+
+Sprint Close
+
+↓
+
 Milestone
-
-↓
-
-Release
 ```
-
----
-
-# Sprint Roles
-
-Glass Admin Kit menggunakan tiga peran utama.
-
----
-
-## Product Owner
-
-Bertanggung jawab terhadap:
-
-- visi project
-- prioritas
-- roadmap
-- backlog
-- acceptance
-
----
-
-## Technical Lead
-
-Bertanggung jawab terhadap:
-
-- architecture review
-- engineering review
-- sprint planning
-- sprint review
-- technical debt
-- documentation
-- ADR
-- quality gate
-
----
-
-## Implementation Engineer
-
-Bertanggung jawab terhadap:
-
-- implementasi
-- refactor
-- build
-- testing
-- menyelesaikan task
-
----
-
-# Sprint Planning
-
-Sebelum Sprint dimulai tentukan:
-
-- Sprint Goal
-- Milestone
-- Tasks
-- Deliverables
-- Scope
-- Dependency
-- Risk
-
-Sprint tidak boleh dimulai tanpa Sprint Planning.
-
----
-
-# Sprint Scope
-
-Setiap Sprint memiliki satu tujuan utama.
-
-Contoh:
-
-Sprint 01
-
-Goal
-
-Foundation
-
-Task
-
-GAK-001
-
-↓
-
-GAK-007
-
-Deliverable
-
-Project Foundation
-
----
-
-# Sprint Rules
-
-Sprint hanya mengerjakan task yang berada pada backlog.
-
-Task di luar backlog tidak boleh dikerjakan.
-
-Jika muncul kebutuhan baru:
-
-Discussion
-
-↓
-
-ADR (jika diperlukan)
-
-↓
-
-Backlog
-
-↓
-
-Sprint berikutnya
 
 ---
 
 # Sprint Inputs
 
-Sebelum Sprint dimulai.
+Minimal Sprint memiliki.
 
-Input minimum.
-
-- Project terbaru
-- Folder docs
+- engineering/
+- project/
 - Sprint Goal
-- Current Sprint
-- Current Milestone
+- Sprint Backlog
+- Acceptance Criteria
+
+Sprint tidak boleh dimulai apabila input belum lengkap.
 
 ---
 
 # Sprint Outputs
 
-Setiap Sprint wajib menghasilkan:
+Setiap Sprint menghasilkan.
 
-- Implementasi
+- Source Code
 - Build
-- Analyze
-- Sprint Review
+- Analyze Result
+- Sprint Report
 - Technical Debt
 - Recommendation
+- Updated Project
 
 ---
 
-# Sprint Deliverables
+# Sprint Planning
 
-Deliverable bukan task.
+Sprint Planning menentukan.
+
+- Sprint Goal
+- Deliverable
+- Task
+- Dependency
+- Estimation
+- Risk
+
+Sprint dimulai setelah Planning selesai.
+
+---
+
+# Sprint Deliverable
+
+Deliverable berbeda dengan Task.
+
+Task adalah aktivitas.
 
 Deliverable adalah capability.
 
 Contoh.
 
-Sprint 01
+Task.
 
-Deliverable
+```
+GlassButton
+```
 
-Project Foundation
+Deliverable.
 
-Sprint 02
+```
+Component Library v1
+```
 
-Deliverable
-
-Component Library
-
-Sprint 03
-
-Deliverable
-
-Dashboard
+Sprint dianggap berhasil apabila deliverable selesai.
 
 ---
 
-# Definition of Ready
+# Sprint Execution
 
-Sprint siap dimulai apabila:
+Selama Sprint.
 
-- seluruh requirement jelas
-- task tersedia
-- dependency selesai
-- acceptance criteria tersedia
+Implementation Engineer.
 
----
-
-# Definition of Done
-
-Sprint dianggap selesai apabila:
-
-- seluruh task selesai
-- flutter analyze bersih
-- Android Build berhasil
-- Web Build berhasil
-- dokumentasi sinkron
-- Sprint Review selesai
-- tidak ada blocker
+- mengimplementasikan Task
+- memastikan Build berhasil
+- mengikuti Engineering Playbook
+- menjaga kualitas implementasi
 
 ---
 
 # Verification
 
-Sebelum Sprint selesai lakukan:
+Sebelum Sprint direview.
+
+Minimal jalankan.
 
 ```
 dart format .
@@ -297,20 +259,103 @@ flutter build apk
 
 ---
 
+# Sprint Quality Gate
+
+Sprint hanya dapat ditutup apabila.
+
+- flutter analyze bersih
+- Build berhasil
+- Acceptance Criteria terpenuhi
+- Review selesai
+- Dokumentasi sinkron
+- Tidak ada blocker
+
+---
+
 # Sprint Review
 
-Sprint Review dilakukan setelah implementasi selesai.
+Sprint Review memeriksa.
 
-Template.
+- Deliverable
+- Build
+- Quality
+- Architecture
+- Documentation
+- Technical Debt
+
+Review menghasilkan rekomendasi.
+
+---
+
+# Sprint Hardening
+
+Sprint Hardening dilakukan apabila Sprint Review menemukan.
+
+- warning
+- lint
+- architecture smell
+- duplicate code
+- naming inconsistency
+- documentation mismatch
+- technical debt yang harus segera diperbaiki
+
+Hardening hanya memperbaiki kualitas.
+
+Tidak menambah feature baru.
+
+---
+
+# Sprint Freeze Rule
+
+Setelah Sprint dimulai.
+
+Task tidak boleh ditambahkan.
+
+Pekerjaan baru masuk ke Product Backlog.
+
+Kecuali.
+
+Critical Issue yang disetujui Product Owner.
+
+---
+
+# Sprint Metrics
+
+Sprint diukur menggunakan.
+
+- Deliverable Completion
+- Build Success
+- Analyze Result
+- Review Findings
+- Technical Debt
+- Documentation Status
+
+Jumlah commit bukan indikator keberhasilan Sprint.
+
+---
+
+# Sprint Artifacts
+
+Setiap Sprint menghasilkan.
+
+- Sprint Report
+- Updated Project
+- Technical Debt List
+- Recommendation
+- Build Result
+
+---
+
+# Sprint Report Template
 
 ```
 Sprint
 
 Goal
 
-Completed Tasks
+Deliverable
 
-Deliverables
+Completed Tasks
 
 Build Result
 
@@ -327,270 +372,230 @@ Next Sprint
 
 ---
 
-# Technical Debt
+# Sprint Retrospective
 
-Seluruh technical debt dicatat.
+Setelah Sprint selesai.
 
-Minimal berisi:
+Engineering Team mengevaluasi.
 
-- deskripsi
-- dampak
-- prioritas
-- rencana penyelesaian
+- Apa yang berjalan baik?
+- Apa yang perlu diperbaiki?
+- Apa yang dipelajari?
+- Apa yang diubah pada Sprint berikutnya?
 
-Technical debt tidak boleh hilang.
-
----
-
-# Lessons Learned
-
-Setiap Sprint menghasilkan pembelajaran.
-
-Contoh:
-
-- struktur folder perlu disederhanakan
-- token kurang fleksibel
-- responsive perlu diperbaiki
-
-Lessons Learned digunakan pada Sprint berikutnya.
+Retrospective digunakan untuk continuous improvement.
 
 ---
 
-# Recommendation
+# Definition of Ready
 
-Sprint menghasilkan rekomendasi.
+Sprint siap dimulai apabila.
 
-Contoh:
-
-- perlu ADR baru
-- perlu refactor
-- dependency perlu diganti
-
-Recommendation tidak langsung diimplementasikan.
+- Requirement jelas.
+- Sprint Goal tersedia.
+- Acceptance Criteria tersedia.
+- Dependency selesai.
+- Task berada pada Product Backlog.
 
 ---
 
-# Documentation Policy
+# Definition of Done
 
-Jika Sprint mengubah:
+Sprint dianggap selesai apabila.
 
-Architecture
+- Deliverable selesai.
+- Seluruh Task selesai.
+- Build berhasil.
+- flutter analyze bersih.
+- Dokumentasi sinkron.
+- Sprint Review selesai.
+
+---
+
+# Sprint Close
+
+Sprint dapat ditutup apabila.
+
+- Quality Gate lolos.
+- Hardening selesai (jika diperlukan).
+- Sprint Report selesai.
+- Product Owner menyetujui hasil Sprint.
+
+---
+
+# Emergency Rule
+
+Apabila Sprint gagal memenuhi Quality Gate.
+
+```
+Stop
 
 ↓
 
-Update
-
-02_ARCHITECTURE.md
-
----
-
-Design System
+Review
 
 ↓
 
-Update
+Hardening
 
-03_DESIGN_SYSTEM.md
+↓
+
+Verification
+
+↓
+
+Close Sprint
+```
+
+Sprint tidak boleh dipaksa selesai.
 
 ---
 
+# Sprint Governance
+
+Perubahan Sprint mengikuti.
+
+```
 Roadmap
 
 ↓
 
-Update
-
-04_ROADMAP.md
-
----
-
-Decision
+Product Backlog
 
 ↓
 
-Update
-
-06_DECISIONS.md
-
----
-
-Backlog
+Sprint Planning
 
 ↓
 
-Update
-
-10_BACKLOG.md
-
----
-
-Changelog
+Sprint Execution
 
 ↓
 
-Update
-
-05_CHANGELOG.md
-
-(Hanya ketika Milestone selesai)
-
----
-
-# AI-assisted Workflow
-
-Glass Admin Kit memanfaatkan AI sesuai keunggulannya.
-
-## Product Owner
-
-Menentukan:
-
-- prioritas
-- scope
-- acceptance
-
----
-
-## Technical Lead
-
-Melakukan:
-
-- review
-- planning
-- architecture
-- quality gate
-
----
-
-## Implementation Engineer
-
-Melakukan:
-
-- coding
-- refactor
-- compile
-- build
-
----
-
-# AI Collaboration Rules
-
-Implementation mengikuti dokumentasi.
-
-Jika implementasi membutuhkan perubahan besar.
-
-Jangan langsung coding.
-
-Lakukan:
-
-Discussion
+Sprint Review
 
 ↓
 
-ADR
+Sprint Close
+```
+
+Sprint tidak boleh mengubah Roadmap secara langsung.
+
+---
+
+# Sprint Decision Tree
+
+```
+Task selesai?
 
 ↓
 
-Update Documentation
+Ya
 
 ↓
 
-Implementation
+Analyze berhasil?
+
+↓
+
+Ya
+
+↓
+
+Build berhasil?
+
+↓
+
+Ya
+
+↓
+
+Review selesai?
+
+↓
+
+Ya
+
+↓
+
+Quality Gate lolos?
+
+↓
+
+Ya
+
+↓
+
+Close Sprint
+
+↓
+
+Tidak
+
+↓
+
+Sprint Hardening
+```
 
 ---
 
-# Sprint Metrics
+# Related Documents
 
-Sprint diukur menggunakan:
-
-- Task Completion
-- Build Success
-- Analyze Result
-- Technical Debt
-- Documentation Status
-
-Jumlah commit bukan indikator keberhasilan Sprint.
-
----
-
-# Sprint Completion Checklist
-
-- [ ] Semua Task selesai
-- [ ] Deliverables selesai
-- [ ] flutter analyze bersih
-- [ ] Android Build berhasil
-- [ ] Web Build berhasil
-- [ ] Dokumentasi sinkron
-- [ ] Technical Debt dicatat
-- [ ] Sprint Review selesai
-- [ ] Recommendation dibuat
-
----
-
-# Sprint Report
-
-Setiap Sprint menghasilkan laporan.
-
-```
-SPRINT_XXX.md
-```
-
-Contoh.
-
-```
-SPRINT_001.md
-```
-
-Isi laporan.
-
-- Sprint Goal
-- Deliverables
-- Completed Tasks
-- Build Result
-- Analyze Result
-- Technical Debt
-- Lessons Learned
-- Recommendation
-- Next Sprint
-
----
-
-# Sprint Archive
-
-Seluruh laporan Sprint disimpan pada:
-
-```
-docs/
-
-sprints/
-
-SPRINT_001.md
-
-SPRINT_002.md
-
-SPRINT_003.md
-```
-
-Sprint Report merupakan histori engineering.
-
-CHANGELOG tetap digunakan sebagai histori Release.
+- 01_ENGINEERING_HANDBOOK.md
+- 04_ROADMAP.md
+- 05_CHANGELOG.md
+- 06_DECISIONS.md
+- 09_GIT_WORKFLOW.md
+- 10_BACKLOG.md
 
 ---
 
 # Working Agreement
 
-Seluruh anggota tim menyepakati:
+Engineering Team menyepakati.
 
-- Documentation First
-- Architecture First
-- Sprint Based Development
-- Small Commit Philosophy
-- Milestone Driven Release
-- Quality over Speed
+- Sprint menghasilkan capability.
+- Sprint mengikuti Product Backlog.
+- Quality Gate wajib dipenuhi.
+- Sprint Hardening hanya untuk peningkatan kualitas.
+- Scope Sprint tidak berubah setelah Sprint dimulai.
+- Continuous Improvement dilakukan melalui Sprint Retrospective.
 
 ---
 
 # Revision History
 
-## Checkpoint 001.1
+## Checkpoint 001
 
 Initial Sprint Guide.
+
+## Checkpoint 001.1
+
+- Menambahkan Sprint Review.
+- Menambahkan Sprint Report.
+- Menambahkan Sprint Archive.
+
+## Checkpoint 001.2
+
+### Added
+
+- Sprint Guide Scope
+- Sprint Ownership
+- Sprint Lifecycle 2.0
+- Sprint Inputs
+- Sprint Outputs
+- Sprint Deliverable
+- Sprint Hardening
+- Sprint Freeze Rule
+- Sprint Quality Gate
+- Sprint Metrics
+- Sprint Artifacts
+- Sprint Retrospective
+- Emergency Rule
+- Sprint Decision Tree
+
+### Changed
+
+- Sprint Guide berkembang dari panduan Sprint menjadi panduan operasional Engineering Team.
+- Menyesuaikan seluruh workflow dengan Engineering Playbook.
+- Menyesuaikan referensi dokumentasi ke folder `engineering/`.

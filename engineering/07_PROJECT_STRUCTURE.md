@@ -1,132 +1,106 @@
 # Glass Admin Kit
 
-> Project Structure Specification
+> Project Structure and Organization
 
 ---
 
 | Item | Value |
 |------|-------|
 | Project | Glass Admin Kit |
-| Document | Project Structure |
-| Version | Checkpoint 001 |
+| Document | Project Structure and Organization |
+| Version | Checkpoint 001.2 |
 | Project Version | v0.0.1 |
 | Codename | Foundation |
 | Status | Active Development |
-| Last Updated | 2026-06-30 |
+| Last Updated | 2026-07-02 |
 
 ---
 
 # Purpose
 
-Dokumen ini mendefinisikan struktur folder resmi Glass Admin Kit.
+Dokumen ini mendefinisikan struktur organisasi project Glass Admin Kit.
 
 Tujuan utama:
 
-- konsisten
-- mudah dipahami
-- scalable
-- mudah dicari
-- mudah dipindahkan menjadi package apabila diperlukan
+- menjaga struktur project tetap konsisten
+- mempermudah navigasi source code
+- memperjelas tanggung jawab setiap folder
+- mencegah coupling antar module
+- menjaga scalability jangka panjang
 
-Jika implementasi berbeda dengan dokumen ini, maka implementasi harus diperbaiki atau dokumen diperbarui melalui ADR.
-
----
-
-# Design Principles
-
-Project mengikuti prinsip:
-
-- Feature First
-- Core Foundation
-- Shared Resource
-- Small Module
-- High Cohesion
-- Low Coupling
+Dokumen ini menjelaskan **organisasi project**, bukan implementasi detail.
 
 ---
 
-# Root Structure
+# Project Scope
 
-```
-glass_admin_kit/
+Project Structure mengatur:
 
-├── android/
-├── ios/
-├── linux/
-├── macos/
-├── web/
-├── windows/
-│
-├── assets/
-├── docs/
-├── lib/
-├── test/
-│
-├── analysis_options.yaml
-├── pubspec.yaml
-├── README.md
-└── CHANGELOG.md
-```
+- organisasi folder
+- ownership
+- dependency
+- module boundary
+- file placement
+- naming convention
+
+Implementasi detail mengikuti:
+
+- Engineering Handbook
+- Architecture
+- Design System
+- Code Style
 
 ---
 
-# Assets
+# Structure Philosophy
+
+Struktur project dibuat untuk:
+
+- mempermudah maintenance
+- mempermudah onboarding
+- meminimalkan coupling
+- meningkatkan reusability
+- memudahkan scaling
+
+Folder bukan sekadar tempat menyimpan file.
+
+Folder merepresentasikan tanggung jawab.
+
+---
+
+# Project Root
 
 ```
+project/
+
+android/
+
+ios/
+
+web/
+
+macos/
+
+linux/
+
+windows/
+
 assets/
 
-    fonts/
+engineering/
 
-    icons/
+lib/
 
-    illustrations/
+test/
 
-    images/
+tool/
 
-    logos/
-
-    animations/
-
-    mock/
-```
-
-## Rules
-
-Images dipisahkan berdasarkan kategori.
-
-Jangan mencampur seluruh asset dalam satu folder.
-
----
-
-# Documentation
-
-```
-docs/
-
-01_ENGINEERING_HANDBOOK.md
-
-02_ARCHITECTURE.md
-
-03_DESIGN_SYSTEM.md
-
-04_ROADMAP.md
-
-05_CHANGELOG.md
-
-06_DECISIONS.md
-
-07_PROJECT_STRUCTURE.md
-
-08_CODE_STYLE.md
-
-09_GIT_WORKFLOW.md
-
-10_BACKLOG.md
+scripts/
 ```
 
 ---
 
-# lib
+# Source Structure
 
 ```
 lib/
@@ -138,181 +112,82 @@ core/
 features/
 
 shared/
-
-main.dart
 ```
-
-Folder lain tidak diperbolehkan berada di level ini tanpa ADR.
 
 ---
 
-# app
+# Folder Responsibilities
 
-```
-app/
+## app/
 
-app.dart
-
-bootstrap.dart
-
-router.dart
-```
-
-## Responsibility
+Berisi:
 
 - bootstrap
 - routing
-- initialization
-- application lifecycle
+- application initialization
+- dependency registration
 
-Tidak boleh berisi business logic.
+Owner
 
----
-
-# core
-
-Core adalah fondasi project.
-
-```
-core/
-
-constants/
-
-extensions/
-
-responsive/
-
-services/
-
-theme/
-
-tokens/
-
-utils/
-
-widgets/
-```
-
-Seluruh feature boleh menggunakan core.
-
-Core tidak boleh bergantung pada feature.
+Application Layer
 
 ---
 
-# Core / Tokens
+## core/
 
-```
-tokens/
+Berisi resource yang digunakan seluruh project.
 
-colors/
+Contoh:
 
-spacing/
+- theme
+- tokens
+- responsive
+- services
+- reusable components
+- extensions
+- utilities
 
-radius/
+Owner
 
-duration/
-
-opacity/
-
-blur/
-
-elevation/
-
-breakpoints/
-
-typography/
-```
-
-Semua design value berasal dari token.
+Engineering Team
 
 ---
 
-# Core / Theme
+## features/
 
-```
-theme/
+Berisi implementasi setiap feature.
 
-app_theme.dart
+Setiap feature berdiri sendiri.
 
-glass_theme.dart
+Owner
 
-light_theme.dart
-
-dark_theme.dart
-
-theme_extensions.dart
-```
+Feature Team
 
 ---
 
-# Core / Responsive
+## shared/
 
-```
-responsive/
+Berisi resource lintas feature.
 
-responsive.dart
+Contoh:
 
-responsive_info.dart
+- enums
+- shared models
+- mixins
+- constants
 
-responsive_builder.dart
+Owner
 
-responsive_extension.dart
-```
-
----
-
-# Core / Widgets
-
-```
-widgets/
-
-glass_card.dart
-
-glass_button.dart
-
-glass_scaffold.dart
-
-glass_section.dart
-
-glass_sidebar.dart
-
-glass_dialog.dart
-
-glass_loading.dart
-```
-
-Widget di sini bersifat reusable.
-
-Tidak mengandung business logic.
-
----
-
-# Features
-
-```
-features/
-
-dashboard/
-
-auth/
-
-users/
-
-products/
-
-settings/
-```
-
-Setiap feature memiliki struktur yang sama.
+Engineering Team
 
 ---
 
 # Feature Structure
 
-Contoh:
+Setiap feature menggunakan struktur yang sama.
 
 ```
-dashboard/
+feature/
 
 models/
 
@@ -325,177 +200,62 @@ pages/
 widgets/
 ```
 
----
-
-# Models
-
-```
-models/
-```
-
-Berisi immutable model.
-
-Tidak mengetahui repository.
+Tidak diperbolehkan membuat struktur berbeda tanpa ADR.
 
 ---
 
-# Repositories
+# Folder Ownership
 
-```
-repositories/
-```
+| Folder | Owner |
+|----------|-------|
+| app | Application Layer |
+| core | Engineering Team |
+| features | Feature Team |
+| shared | Engineering Team |
+| engineering | Engineering Team |
+| test | Engineering Team |
 
-Berisi pengambilan data.
-
-Tidak mengetahui UI.
-
----
-
-# Providers
-
-```
-providers/
-```
-
-Menghubungkan repository dengan UI.
-
-Menggunakan Riverpod.
+Ownership menentukan siapa yang bertanggung jawab menjaga kualitas folder tersebut.
 
 ---
 
-# Pages
+# Folder Rules
 
-```
-pages/
-```
+## app
 
-Screen utama.
-
-Tidak menyimpan business logic.
+Tidak mengandung business logic.
 
 ---
 
-# Widgets
+## core
 
-```
-widgets/
-```
-
-Widget khusus feature.
-
-Jika widget digunakan lintas feature,
-
-pindahkan ke:
-
-```
-core/widgets
-```
+Tidak boleh bergantung pada Feature.
 
 ---
 
-# Shared
+## features
 
-```
-shared/
-
-models/
-
-enums/
-
-extensions/
-
-mixins/
-```
-
-Digunakan apabila lebih dari satu feature membutuhkan resource yang sama.
+Tidak boleh saling bergantung.
 
 ---
 
-# Test
+## shared
 
-```
-test/
-
-core/
-
-features/
-
-golden/
-
-helpers/
-```
-
-Target jangka panjang:
-
-- unit test
-- widget test
-- golden test
+Tidak boleh berisi business logic.
 
 ---
 
-# Naming Convention
+## engineering
 
-Folder:
+Berisi seluruh dokumentasi engineering.
 
-```
-snake_case
-```
-
-File:
-
-```
-snake_case.dart
-```
-
-Class:
-
-```
-PascalCase
-```
-
-Variable:
-
-```
-camelCase
-```
-
-Constant:
-
-```
-camelCase
-```
-
-Private:
-
-diawali "_"
+Tidak berisi source code.
 
 ---
 
-# Barrel Export
+# Module Boundary
 
-Direkomendasikan.
-
-Contoh:
-
-```
-core/theme/theme.dart
-
-export 'app_theme.dart';
-
-export 'glass_theme.dart';
-
-export 'light_theme.dart';
-
-export 'dark_theme.dart';
-```
-
-Hal ini mengurangi jumlah import yang panjang.
-
----
-
-# Dependency Rules
-
-Allowed
+Dependency yang diperbolehkan.
 
 ```
 Feature
@@ -504,8 +264,6 @@ Feature
 
 Core
 ```
-
-Allowed
 
 ```
 Feature
@@ -515,7 +273,7 @@ Feature
 Shared
 ```
 
-Forbidden
+Dependency yang tidak diperbolehkan.
 
 ```
 Feature A
@@ -525,8 +283,6 @@ Feature A
 Feature B
 ```
 
-Forbidden
-
 ```
 Core
 
@@ -535,92 +291,277 @@ Core
 Feature
 ```
 
----
+```
+Shared
 
-# File Size Guideline
+↓
 
-Target maksimum:
-
-| File | Recommended |
-|------|------------:|
-| Widget | < 200 lines |
-| Page | < 300 lines |
-| Provider | < 150 lines |
-| Repository | < 250 lines |
-
-Jika melebihi,
-
-pertimbangkan refactor.
-
-Ini adalah panduan, bukan aturan mutlak.
+Feature
+```
 
 ---
 
-# Widget Composition
+# Promotion Rule
 
-Disarankan:
+Resource yang digunakan lebih dari satu feature harus dievaluasi.
 
-```
-DashboardPage
+Contoh.
 
-↓
-
-DashboardHeader
+Widget
 
 ↓
 
-DashboardStats
+Digunakan dua feature
 
 ↓
 
-DashboardChart
+Promote
 
 ↓
 
-DashboardActivity
-```
-
-Bukan satu file besar.
+Core Component
 
 ---
 
-# Future Structure
+Model
 
-Ketika project berkembang:
+↓
+
+Digunakan banyak feature
+
+↓
+
+Shared Model
+
+---
+
+Service
+
+↓
+
+Digunakan seluruh project
+
+↓
+
+Core Service
+
+---
+
+# File Placement Decision Tree
 
 ```
+Digunakan satu Feature?
+
+↓
+
+Ya
+
+↓
+
 features/
 
-finance/
+↓
 
-inventory/
+Tidak
 
-notification/
+↓
 
-analytics/
+Digunakan seluruh project?
 
-reports/
+↓
+
+Ya
+
+↓
+
+core/
+
+↓
+
+Tidak
+
+↓
+
+shared/
 ```
 
-Struktur tidak berubah.
+Apabila masih ragu.
 
-Hanya feature yang bertambah.
+Diskusikan sebelum implementasi.
 
 ---
 
-# Checklist
+# Naming Convention
 
-Sebelum membuat folder baru:
+Folder.
 
-- Apakah sudah ada folder yang sesuai?
-- Apakah benar-benar diperlukan?
-- Apakah dapat ditempatkan pada feature?
-- Apakah termasuk reusable?
-- Apakah memerlukan ADR?
+```
+snake_case
+```
 
-Jika jawabannya "tidak",
+File.
 
-jangan membuat folder baru.
+```
+snake_case
+```
+
+Widget.
+
+```
+PascalCase
+```
+
+Provider.
+
+```
+xxx_provider.dart
+```
+
+Repository.
+
+```
+xxx_repository.dart
+```
+
+Model.
+
+```
+xxx_model.dart
+```
+
+---
+
+# Package Strategy
+
+Apabila suatu module memenuhi seluruh syarat berikut.
+
+- reusable
+- independen
+- minim dependency
+- digunakan banyak project
+
+Module dapat dipisahkan menjadi package terpisah.
+
+Contoh.
+
+```
+glass_design_tokens
+
+glass_components
+
+glass_responsive
+```
+
+---
+
+# Project Growth Strategy
+
+Pertumbuhan project mengikuti.
+
+```
+Feature
+
+↓
+
+Module
+
+↓
+
+Package
+
+↓
+
+Reusable Framework
+```
+
+Perubahan dilakukan secara bertahap.
+
+---
+
+# Structure Review
+
+Structure direview pada setiap Sprint.
+
+Checklist.
+
+- Folder tetap konsisten.
+- Tidak ada dumping folder.
+- Dependency benar.
+- Feature tetap independen.
+- Core tetap bersih.
+- Shared tidak membesar tanpa alasan.
+
+---
+
+# Structure Evolution
+
+Perubahan struktur project mengikuti.
+
+```
+Discussion
+
+↓
+
+ADR
+
+↓
+
+Project Structure Update
+
+↓
+
+Implementation
+
+↓
+
+Sprint Review
+```
+
+Perubahan struktur tidak dilakukan langsung pada implementasi.
+
+---
+
+# Anti-pattern
+
+Hindari folder berikut.
+
+```
+misc/
+
+helper/
+
+temp/
+
+new/
+
+backup/
+```
+
+Folder tersebut biasanya menjadi indikasi struktur mulai kehilangan arah.
+
+---
+
+# Related Documents
+
+- 01_ENGINEERING_HANDBOOK.md
+- 02_ARCHITECTURE.md
+- 03_DESIGN_SYSTEM.md
+- 06_DECISIONS.md
+- 08_CODE_STYLE.md
+
+---
+
+# Working Agreement
+
+Engineering Team menyepakati.
+
+- Feature First Organization
+- Single Responsibility
+- Low Coupling
+- High Cohesion
+- Reusable Components
+- Promotion Rule
+- Structure Governance
 
 ---
 
@@ -628,4 +569,26 @@ jangan membuat folder baru.
 
 ## Checkpoint 001
 
-Initial Project Structure Specification.
+Initial Project Structure.
+
+## Checkpoint 001.2
+
+### Added
+
+- Project Scope
+- Structure Philosophy
+- Folder Ownership
+- Folder Rules
+- Module Boundary
+- Promotion Rule
+- File Placement Decision Tree
+- Package Strategy
+- Structure Review
+- Structure Evolution
+- Anti-pattern
+
+### Changed
+
+- Dokumen berkembang dari "struktur folder" menjadi "Project Structure and Organization".
+- Menambahkan folder `engineering/` sebagai pusat dokumentasi engineering.
+- Menyesuaikan seluruh istilah agar konsisten dengan Engineering Playbook.

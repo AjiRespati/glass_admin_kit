@@ -1,337 +1,254 @@
 # Glass Admin Kit
 
-> **A modern Flutter admin framework built with craftsmanship, not haste.**
+> Engineering Handbook
 
 ---
 
 | Item | Value |
 |------|-------|
 | Project | Glass Admin Kit |
-| Handbook | Engineering Handbook |
-| Version | Checkpoint 001 |
+| Document | Engineering Handbook |
+| Version | Checkpoint 001.2 |
 | Project Version | v0.0.1 |
 | Codename | Foundation |
 | Status | Active Development |
-| Last Updated | 2026-06-30 |
+| Last Updated | 2026-07-02 |
 
 ---
 
-# Preface
+# Purpose
 
-Glass Admin Kit bukan sekadar demo aplikasi Flutter.
+Engineering Handbook merupakan dokumen utama yang menjelaskan filosofi engineering Glass Admin Kit.
 
-Project ini dibangun sebagai framework internal yang dapat digunakan kembali untuk membangun aplikasi Flutter modern dengan pendekatan yang konsisten, scalable, dan mudah dipelihara.
+Dokumen ini menjadi acuan seluruh anggota Engineering Team dalam mengambil keputusan, mengembangkan fitur, melakukan review, dan menjaga kualitas project.
 
-Dokumen ini merupakan sumber utama seluruh keputusan engineering pada project.
-
-Jika suatu saat terdapat perbedaan antara implementasi kode dan dokumentasi, maka dokumentasi ini menjadi referensi pertama sebelum dilakukan perubahan.
-
----
-
-# Philosophy
-
-Glass Admin Kit dibangun berdasarkan satu filosofi sederhana.
-
-> **Built with craftsmanship, not haste.**
-
-Kami percaya bahwa software yang baik tidak dibangun dengan tergesa-gesa.
-
-Software yang baik dibangun melalui keputusan-keputusan kecil yang konsisten.
-
-Kami lebih memilih:
-
-- satu komponen reusable daripada sepuluh widget yang mirip
-- satu fondasi yang baik daripada banyak fitur
-- maintainability daripada shortcut
-- konsistensi daripada kreativitas yang tidak perlu
+Jika terdapat konflik antara implementasi dan Engineering Handbook, maka implementasi harus dievaluasi.
 
 ---
 
 # Vision
 
-Glass Admin Kit memiliki tujuan menjadi:
+Glass Admin Kit dibangun sebagai:
 
 - Modern Flutter Admin Framework
-- Internal Boilerplate
-- Open Source Template
-- Portfolio Showcase
-- Reusable UI Kit
+- Production Ready Starter Kit
+- Internal Development Platform
+- Open Source Friendly Project
 
-Project ini harus dapat digunakan kembali pada berbagai jenis aplikasi administrasi tanpa perlu memulai dari nol.
-
----
-
-# Core Values
-
-## 1. Consistency
-
-Semua keputusan mengikuti standar yang sama.
-
-Tidak ada style yang berubah-ubah antar halaman.
+Target utama bukan hanya menghasilkan aplikasi yang berjalan, tetapi membangun fondasi engineering yang berkualitas dan mudah dipelihara.
 
 ---
 
-## 2. Reusability
+# Engineering Values
 
-Jika sebuah widget digunakan lebih dari satu kali, maka widget tersebut harus dipertimbangkan menjadi reusable component.
+Seluruh Engineering Team berkomitmen terhadap nilai berikut.
 
----
-
-## 3. Readability
-
-Kode harus lebih mudah dibaca daripada ditulis.
-
-Developer lain harus dapat memahami struktur project tanpa penjelasan tambahan.
-
----
-
-## 4. Simplicity
-
-Tidak membuat abstraksi yang belum dibutuhkan.
-
-Tidak menambahkan layer hanya karena "best practice".
+- Simplicity
+- Consistency
+- Readability
+- Maintainability
+- Scalability
+- Reusability
+- Transparency
+- Continuous Improvement
 
 ---
 
-## 5. Scalability
+# Engineering Philosophy
 
-Seluruh keputusan harus mempertimbangkan perkembangan project hingga puluhan feature.
+> Build software that is easy to understand, easy to maintain, and easy to evolve.
 
----
-
-# Engineering Principles
-
-## Theme First
-
-Seluruh tampilan berasal dari Theme.
-
-Widget tidak boleh menentukan warna sendiri.
-
-Contoh yang benar:
-
-```dart
-color: context.colorScheme.primary
-```
-
-Contoh yang tidak diperbolehkan:
-
-```dart
-color: Colors.blue
-```
+Kami lebih memilih solusi yang sederhana namun konsisten daripada solusi yang rumit namun sulit dipelihara.
 
 ---
 
-## Token First
+# Core Principles
 
-Semua angka visual harus berasal dari Design Token.
+Glass Admin Kit mengikuti prinsip berikut.
 
-Contoh:
+## Documentation First
 
-```dart
-AppSpacing.lg
-
-AppRadius.md
-
-AppDurations.medium
-```
-
-Tidak diperbolehkan:
-
-```dart
-EdgeInsets.all(17)
-
-BorderRadius.circular(21)
-
-Duration(milliseconds: 270)
-```
+Keputusan engineering harus didokumentasikan sebelum menjadi implementasi permanen.
 
 ---
 
-## Feature First
+## Architecture First
 
-Struktur project mengikuti feature.
+Arsitektur menentukan arah implementasi.
 
-Bukan berdasarkan jenis file.
-
----
-
-## Stateless First
-
-Gunakan StatelessWidget selama memungkinkan.
-
-Gunakan StatefulWidget hanya jika state benar-benar dimiliki widget tersebut.
+Implementasi tidak boleh mengubah arsitektur tanpa keputusan baru.
 
 ---
 
-## Const First
+## Quality over Speed
 
-Gunakan const sebanyak mungkin.
+Kecepatan penting.
 
----
+Kualitas lebih penting.
 
-## Composition over Inheritance
-
-Lebih mengutamakan komposisi widget daripada inheritance.
+Project lebih memilih implementasi yang stabil dibanding implementasi yang terburu-buru.
 
 ---
 
-# Project Structure
+## Small Increment Philosophy
+
+Perubahan dilakukan dalam langkah kecil.
+
+Setiap perubahan harus dapat:
+
+- dipahami
+- diuji
+- direview
+- di-rollback
+
+---
+
+## Continuous Improvement
+
+Engineering Team selalu mencari cara untuk:
+
+- menyederhanakan kode
+- mengurangi technical debt
+- meningkatkan kualitas
+- memperbaiki workflow
+
+---
+
+# Engineering Roles
+
+Glass Admin Kit menggunakan pemisahan tanggung jawab berdasarkan **role**, bukan berdasarkan tool.
 
 ```
-lib/
+Product Owner
 
-app/
+↓
 
-core/
+Technical Lead
 
-features/
+↓
 
-shared/
+Implementation Engineer
 
-main.dart
+↓
+
+Reviewer
 ```
 
-## app
+Implementasi role dapat dilakukan oleh manusia, AI, atau kombinasi keduanya.
 
-Berisi bootstrap aplikasi.
-
-- app.dart
-- router.dart
-- bootstrap.dart
+Pergantian tool tidak mengubah workflow engineering.
 
 ---
 
-## core
+## Product Owner
 
-Berisi seluruh fondasi aplikasi.
+Bertanggung jawab terhadap:
 
-- constants
-- extensions
-- responsive
-- services
-- theme
-- utils
-- widgets
+- visi produk
+- roadmap
+- prioritas
+- acceptance
+- keputusan bisnis
 
 ---
 
-## features
+## Technical Lead
 
-Setiap feature berdiri sendiri.
+Bertanggung jawab terhadap:
 
-Contoh:
-
-```
-dashboard/
-
-users/
-
-products/
-
-settings/
-
-auth/
-```
-
-Setiap feature dapat memiliki:
-
-```
-models
-
-repositories
-
-providers
-
-pages
-
-widgets
-```
+- architecture
+- engineering guideline
+- sprint planning
+- sprint review
+- technical debt
+- documentation
+- architecture decision
+- quality gate
 
 ---
 
-# Coding Standard
+## Implementation Engineer
 
-## Widget Size
+Bertanggung jawab terhadap:
 
-Widget sebaiknya memiliki satu tanggung jawab.
-
-Jika widget mulai sulit dibaca, pecah menjadi widget baru.
-
----
-
-## File Naming
-
-Gunakan snake_case.
-
-Contoh:
-
-```
-dashboard_page.dart
-
-glass_card.dart
-```
-
----
-
-## Class Naming
-
-Gunakan PascalCase.
-
-Contoh:
-
-```
-DashboardPage
-
-GlassCard
-```
-
----
-
-## Import Order
-
-1. Flutter SDK
-
-2. Third Party Packages
-
-3. Core
-
-4. Feature
-
-5. Relative
-
----
-
-## Constructor
-
-Selalu gunakan:
-
-```dart
-const WidgetName({
-  super.key,
-});
-```
-
----
-
-## Build Method
-
-Urutan yang direkomendasikan:
-
-- constructor
-- fields
-- lifecycle
+- implementasi
+- refactor
+- testing
 - build
-- private widget
-- helper method
+- penyelesaian task
 
 ---
 
-# Development Workflow
+## Reviewer
 
-Setiap perubahan mengikuti alur berikut.
+Bertanggung jawab memastikan hasil implementasi sesuai dengan standar engineering project.
+
+Review meliputi:
+
+- architecture
+- maintainability
+- consistency
+- readability
+- design system
+- performance
+- documentation
+
+---
+
+# Single Source of Truth
+
+Glass Admin Kit menggunakan prinsip **Single Source of Truth**.
+
+Urutan prioritas dokumen adalah:
 
 ```
-Planning
+Engineering Handbook
+
+↓
+
+Architecture
+
+↓
+
+Design System
+
+↓
+
+Architecture Decision Records
+
+↓
+
+Roadmap
+
+↓
+
+Backlog
+
+↓
+
+Implementation
+```
+
+Implementasi harus mengikuti dokumentasi.
+
+Bukan sebaliknya.
+
+---
+
+# Engineering Decision Flow
+
+Seluruh perubahan besar mengikuti alur berikut.
+
+```
+Idea
+
+↓
+
+Discussion
+
+↓
+
+ADR
 
 ↓
 
@@ -339,15 +256,11 @@ Documentation
 
 ↓
 
+Sprint Planning
+
+↓
+
 Implementation
-
-↓
-
-Analyze
-
-↓
-
-Build
 
 ↓
 
@@ -355,136 +268,162 @@ Review
 
 ↓
 
-Commit
+Release
 ```
 
-Tidak diperbolehkan langsung menambahkan fitur tanpa perencanaan.
+Perubahan besar tidak langsung diimplementasikan.
 
 ---
 
-# Git Convention
+# Sprint Driven Development
 
-Commit menggunakan format:
+Glass Admin Kit dikembangkan berdasarkan Sprint.
 
-```
-GAK-001
+Sprint adalah unit delivery utama.
 
-GAK-002
+Task hanyalah unit implementasi.
 
-GAK-003
-```
-
-Commit message mengikuti Conventional Commit.
+Sprint harus menghasilkan capability yang dapat digunakan.
 
 Contoh:
 
-```
-feat(core): add responsive extension
-
-refactor(theme): simplify glass theme
-
-docs: update engineering handbook
-```
-
----
-
-# Quality Gates
-
-Sebelum sebuah task dianggap selesai:
-
-- flutter analyze bersih
-- tidak ada warning penting
-- Android build berhasil
-- Web build berhasil
-- responsive berjalan baik
-- lint lolos
-- tidak ada duplicate code yang jelas
-
----
-
-# Documentation Rules
-
-Seluruh keputusan besar harus terdokumentasi.
-
-Jangan mengandalkan ingatan atau riwayat percakapan.
-
-Jika terdapat perubahan arsitektur, tambahkan ke:
-
-```
-06_DECISIONS.md
-```
-
----
-
-# Team Agreement
-
-Glass Admin Kit dikembangkan berdasarkan kesepakatan berikut.
-
-- Tidak mengejar cepat selesai.
-- Tidak melakukan premature optimization.
-- Tidak membuat abstraksi yang belum diperlukan.
-- Selalu mengutamakan maintainability.
-- Selalu menjaga konsistensi coding style.
-- Selalu menjaga kualitas dokumentasi.
-
----
-
-# Release Strategy
-
-Versi project berkembang secara bertahap.
-
-```
-0.0.x
-
-Foundation
-```
+Sprint
 
 ↓
 
-```
-0.1.x
-
-Public Alpha
-```
+Deliverable
 
 ↓
 
-```
-0.5.x
-
-Feature Complete
-```
+Milestone
 
 ↓
 
-```
-1.0.0
+Release
 
-Stable Release
+---
+
+# AI Collaboration Principle
+
+AI diperlakukan sebagai anggota Engineering Team.
+
+AI bekerja berdasarkan role.
+
+Contoh implementasi saat ini:
+
+- Product Owner
+- Technical Lead
+- Implementation Engineer
+- Reviewer
+
+Dokumentasi tidak bergantung pada nama tool tertentu.
+
+Workflow tetap berlaku meskipun tool berubah.
+
+---
+
+# Documentation Policy
+
+Seluruh keputusan engineering harus memiliki dokumentasi.
+
+Dokumentasi merupakan bagian dari implementasi.
+
+Perubahan implementasi yang memengaruhi engineering harus memperbarui dokumen terkait.
+
+---
+
+# Architecture Decision Policy
+
+Perubahan berikut memerlukan Architecture Decision Record (ADR):
+
+- perubahan arsitektur
+- perubahan workflow
+- perubahan design system
+- perubahan dependency utama
+- perubahan release strategy
+- perubahan sprint strategy
+
+---
+
+# Engineering Workflow
+
 ```
+Vision
+
+↓
+
+Roadmap
+
+↓
+
+Backlog
+
+↓
+
+Sprint Planning
+
+↓
+
+Implementation
+
+↓
+
+Verification
+
+↓
+
+Review
+
+↓
+
+Sprint Review
+
+↓
+
+Release
+```
+
+Workflow ini berlaku untuk seluruh anggota Engineering Team.
+
+---
+
+# Engineering Quality Standard
+
+Seluruh implementasi harus memenuhi standar berikut.
+
+- mudah dibaca
+- mudah diuji
+- mudah dirawat
+- reusable
+- responsive
+- konsisten
+- terdokumentasi
 
 ---
 
 # Definition of Success
 
-Glass Admin Kit dianggap berhasil apabila:
+Project dianggap berhasil apabila:
 
-- struktur project tetap rapi setelah puluhan feature
-- mudah dipahami developer baru
-- reusable component menjadi mayoritas UI
-- responsive pada seluruh platform
-- memiliki dokumentasi yang lengkap
-- dapat digunakan kembali pada project lain
+- arsitektur tetap konsisten
+- technical debt terkendali
+- dokumentasi selalu sinkron
+- onboarding anggota baru mudah
+- implementasi dapat berkembang tanpa refactor besar
 
 ---
 
-# Motto
+# Working Agreement
 
-> Built with craftsmanship, not haste.
+Seluruh Engineering Team menyepakati:
 
-> Every widget should feel intentional.
-
-> Small commits. Big vision.
+- Documentation First
+- Architecture First
+- Sprint Driven Development
+- Small Increment Philosophy
+- Milestone Driven Release
+- Quality over Speed
+- Continuous Improvement
 
 ---
 
@@ -492,8 +431,21 @@ Glass Admin Kit dianggap berhasil apabila:
 
 ## Checkpoint 001
 
-- Initial Engineering Handbook
-- Initial Project Philosophy
-- Initial Development Workflow
-- Initial Coding Standard
-- Initial Project Vision
+Initial Engineering Handbook.
+
+## Checkpoint 001.2
+
+### Added
+
+- Engineering Roles
+- Single Source of Truth
+- Engineering Decision Flow
+- Sprint Driven Development
+- AI Collaboration Principle
+- Engineering Workflow
+
+### Changed
+
+- Workflow disusun berdasarkan role, bukan tool.
+- Dokumentasi menjadi sumber kebenaran utama.
+- Sprint menjadi unit delivery utama.

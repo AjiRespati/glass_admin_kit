@@ -8,29 +8,49 @@
 |------|-------|
 | Project | Glass Admin Kit |
 | Document | Product Roadmap |
-| Version | Checkpoint 001.1 |
+| Version | Checkpoint 001.2 |
 | Project Version | v0.0.1 |
 | Codename | Foundation |
 | Status | Active Development |
-| Last Updated | 2026-07-01 |
+| Last Updated | 2026-07-02 |
 
 ---
 
 # Purpose
 
-Roadmap mendefinisikan arah pengembangan Glass Admin Kit.
+Product Roadmap mendefinisikan arah strategis pengembangan Glass Admin Kit.
 
-Dokumen ini menjadi referensi utama untuk:
+Roadmap menjawab pertanyaan:
 
-- target pengembangan
-- milestone
-- sprint
-- prioritas
-- release planning
+- Ke mana project akan berkembang?
+- Capability apa yang akan dibangun?
+- Milestone apa yang menjadi prioritas?
+- Release apa yang akan dicapai?
 
-Roadmap bukan kontrak.
+Roadmap bukan daftar implementasi harian.
 
-Roadmap dapat berubah apabila terdapat keputusan engineering baru yang telah disetujui melalui Architecture Decision Record (ADR).
+Detail implementasi berada pada Product Backlog.
+
+---
+
+# Roadmap Scope
+
+Roadmap mengatur:
+
+- Product Vision
+- Release
+- Milestone
+- Sprint
+- Deliverables
+- Prioritas Strategis
+
+Roadmap tidak menjelaskan:
+
+- Task
+- Commit
+- Detail implementasi
+
+Seluruh detail implementasi mengacu pada Product Backlog.
 
 ---
 
@@ -39,55 +59,59 @@ Roadmap dapat berubah apabila terdapat keputusan engineering baru yang telah dis
 Glass Admin Kit dikembangkan sebagai:
 
 - Modern Flutter Admin Framework
-- Internal Development Kit
-- Open Source Starter Kit
-- Production Ready Boilerplate
+- Production Ready Starter Kit
+- Internal Development Platform
+- Open Source Ready Framework
 
-Target utama project bukan hanya menghasilkan demo dashboard, tetapi membangun fondasi yang dapat digunakan kembali pada berbagai proyek Flutter.
+Fokus utama adalah membangun platform yang stabil, reusable, dan mudah berkembang.
 
 ---
 
-# Development Philosophy
+# Roadmap Ownership
 
-Glass Admin Kit mengikuti prinsip:
+Roadmap dimiliki oleh Product Owner.
 
-> **Foundation before Features**
+Technical Lead memberikan rekomendasi teknis.
 
-Urutan prioritas selalu:
+Implementation Engineer mengikuti Roadmap melalui Product Backlog.
+
+Perubahan Roadmap harus disetujui Product Owner.
+
+---
+
+# Planning Horizon
+
+Roadmap memiliki beberapa horizon perencanaan.
 
 ```
-Foundation
+Current Sprint
 
 ↓
 
-Architecture
+Next Sprint
 
 ↓
 
-Design System
+Current Milestone
 
 ↓
 
-Reusable Components
+Next Milestone
 
 ↓
 
-Business Features
+Current Release
 
 ↓
 
-Optimization
-
-↓
-
-Release
+Future Release
 ```
+
+Semakin jauh horizon, semakin tinggi tingkat abstraksinya.
 
 ---
 
 # Development Hierarchy
-
-Glass Admin Kit menggunakan lima tingkat pengembangan.
 
 ```
 Release
@@ -102,128 +126,100 @@ Sprint
 
 ↓
 
-Task
+Deliverable
 
 ↓
 
-Commit
+Product Backlog
+```
+
+Roadmap berhenti pada level Deliverable.
+
+Task dikelola di Product Backlog.
+
+---
+
+# Release Strategy
+
+Glass Admin Kit menggunakan strategi release bertahap.
+
+```
+Foundation
+
+↓
+
+Alpha
+
+↓
+
+Beta
+
+↓
+
+Release Candidate
+
+↓
+
+Stable
 ```
 
 ---
 
-## Release
+## Foundation
 
-Release adalah versi resmi project yang siap digunakan.
+Tujuan
 
-Contoh:
-
-```
-v0.1.0
-
-Public Alpha
-```
-
-Release terdiri atas beberapa milestone.
+Membangun fondasi engineering.
 
 ---
 
-## Milestone
+## Alpha
 
-Milestone adalah target besar yang menghasilkan capability baru.
+Tujuan
 
-Contoh:
+Seluruh capability utama telah tersedia.
 
-- Foundation
-- Component Library
-- Dashboard Experience
-- Authentication
-- Data Layer
-
-Satu milestone dapat terdiri atas satu atau lebih sprint.
+Belum seluruhnya stabil.
 
 ---
 
-## Sprint
+## Beta
 
-Sprint adalah sekumpulan task yang memiliki satu tujuan dan menghasilkan deliverable yang jelas.
+Tujuan
 
-Sprint menjadi unit kerja utama selama pengembangan.
+Fitur telah lengkap.
 
-Setiap sprint memiliki:
-
-- Sprint Goal
-- Deliverables
-- Acceptance Criteria
-- Sprint Review
+Fokus pada stabilisasi.
 
 ---
 
-## Task
+## Release Candidate
 
-Task merupakan unit pekerjaan terkecil.
+Tujuan
 
-Seluruh task menggunakan format:
+Tidak ada perubahan besar.
 
-```
-GAK-001
-
-GAK-002
-
-GAK-003
-```
-
-Task hanya memiliki satu tujuan.
-
-Task tidak boleh mencampur beberapa objective sekaligus.
+Hanya bug fixing.
 
 ---
 
-## Commit
+## Stable
 
-Commit adalah implementasi kecil yang dapat diuji, direview, dan di-rollback secara mandiri.
+Tujuan
 
-Commit mengikuti Conventional Commit.
-
-Contoh:
-
-```
-feat(core): bootstrap application
-
-feat(theme): add design tokens
-
-fix(router): prevent nested navigation issue
-```
-
----
-
-# Release Plan
-
-| Release | Status |
-|----------|--------|
-| v0.0.1 Foundation | Active Development |
-| v0.1.0 Alpha | Planned |
-| v0.5.0 Beta | Planned |
-| v1.0.0 Stable | Planned |
+Siap digunakan sebagai production starter kit.
 
 ---
 
 # Release Roadmap
 
-```
-v0.0.1 Foundation
-
-↓
-
-v0.1.0 Alpha
-
-↓
-
-v0.5.0 Beta
-
-↓
-
-v1.0.0 Stable
-```
+| Release | Goal | Status |
+|----------|------|--------|
+| v0.0.1 Foundation | Engineering Foundation | Active Development |
+| v0.1.0 Alpha | Core Components & Dashboard | Planned |
+| v0.5.0 Beta | Production Features | Planned |
+| v0.9.0 RC | Stabilization | Planned |
+| v1.0.0 Stable | Production Ready | Planned |
 
 ---
 
@@ -235,14 +231,14 @@ Foundation
 
 Goal
 
-Membangun fondasi engineering Glass Admin Kit.
+Membangun pondasi engineering project.
 
 Deliverables
 
 - Project Bootstrap
-- Theme Foundation
-- Design Tokens
+- Theme System
 - Responsive Engine
+- Design Tokens
 - Glass Scaffold
 
 Status
@@ -257,16 +253,13 @@ Component Library
 
 Goal
 
-Membangun reusable Glass Components.
+Membangun reusable component.
 
 Deliverables
 
-- GlassCard
-- GlassButton
-- GlassSection
-- GlassSidebar
-- GlassDialog
-- GlassAvatar
+- Primitive Components
+- Composite Components
+- Layout Components
 
 Status
 
@@ -280,15 +273,14 @@ Dashboard Experience
 
 Goal
 
-Membangun dashboard showcase menggunakan seluruh reusable component.
+Membangun dashboard showcase.
 
 Deliverables
 
 - Dashboard Layout
-- KPI Cards
-- Charts
-- Activity Timeline
-- User Menu
+- KPI Components
+- Navigation
+- Activity Components
 
 Status
 
@@ -302,15 +294,14 @@ Data Layer
 
 Goal
 
-Menyiapkan struktur data dan repository.
+Menyiapkan fondasi data.
 
 Deliverables
 
-- Repository
-- Mock Data
+- Repository Layer
 - DTO
 - Serialization
-- Error Handling
+- Mock Data
 
 Status
 
@@ -330,9 +321,8 @@ Deliverables
 
 - Login
 - Session
-- Profile
-- Role
-- Permission
+- User Profile
+- Authorization
 
 Status
 
@@ -340,9 +330,23 @@ Planned
 
 ---
 
-# Sprint Planning
+# Sprint Overview
 
-## Sprint 01
+Sprint merupakan unit delivery utama.
+
+Setiap Sprint menghasilkan satu capability yang dapat digunakan.
+
+Roadmap hanya mencatat:
+
+- Sprint Goal
+- Deliverables
+- Status
+
+Detail Task berada pada Product Backlog.
+
+---
+
+## Sprint 001
 
 Milestone
 
@@ -350,37 +354,19 @@ Foundation
 
 Goal
 
-Menyelesaikan pondasi project sehingga siap digunakan untuk pengembangan berikutnya.
-
-Tasks
-
-- GAK-001 Project Bootstrap
-- GAK-002 Theme Foundation
-- GAK-003 Design Tokens
-- GAK-004 Theme Extension
-- GAK-005 Responsive Engine
-- GAK-006 Responsive Extension
-- GAK-007 Glass Scaffold
+Membangun pondasi Glass Admin Kit.
 
 Deliverables
 
-- Flutter Project Foundation
-- Theme System
-- Responsive Foundation
-- Design Tokens
-- Glass Scaffold
+- Project Foundation
 
-Definition of Done
+Status
 
-- flutter analyze bersih
-- Android build berhasil
-- Web build berhasil
-- Dokumentasi tetap sinkron
-- Tidak ada technical debt kritis
+In Progress
 
 ---
 
-## Sprint 02
+## Sprint 002
 
 Milestone
 
@@ -388,23 +374,19 @@ Component Library
 
 Goal
 
-Membangun reusable component utama.
-
-Tasks
-
-- GAK-008 GlassCard
-- GAK-009 GlassButton
-- GAK-010 GlassSection
-- GAK-011 GlassSidebar
-- GAK-012 GlassDialog
+Membangun reusable component.
 
 Deliverables
 
-Reusable Component Library v1
+- Component Library v1
+
+Status
+
+Planned
 
 ---
 
-## Sprint 03
+## Sprint 003
 
 Milestone
 
@@ -414,21 +396,17 @@ Goal
 
 Membangun dashboard showcase.
 
-Tasks
-
-- GAK-013 Dashboard Layout
-- GAK-014 Dashboard Header
-- GAK-015 Statistic Cards
-- GAK-016 Activity Timeline
-- GAK-017 User Profile Menu
-
 Deliverables
 
-Dashboard Demo
+- Dashboard Demo
+
+Status
+
+Planned
 
 ---
 
-## Sprint 04
+## Sprint 004
 
 Milestone
 
@@ -436,21 +414,19 @@ Data Layer
 
 Goal
 
-Membangun repository dan mock data.
-
-Tasks
-
-- GAK-018 Repository
-- GAK-019 Mock Data
-- GAK-020 DTO
+Membangun Repository Layer.
 
 Deliverables
 
-Repository Layer
+- Repository Foundation
+
+Status
+
+Planned
 
 ---
 
-## Sprint 05
+## Sprint 005
 
 Milestone
 
@@ -458,105 +434,164 @@ Authentication
 
 Goal
 
-Membangun autentikasi dasar.
+Membangun Authentication Module.
 
 Deliverables
 
-Authentication Module
+- Authentication Foundation
+
+Status
+
+Planned
 
 ---
 
-# Release Criteria
+# Milestone Exit Criteria
 
-## v0.0.1 Foundation
+Milestone dianggap selesai apabila:
 
-Selesai apabila:
-
-- Foundation selesai
-- Sprint 01 selesai
-- Dokumentasi sinkron
-- Build berhasil
-
----
-
-## v0.1.0 Alpha
-
-Selesai apabila:
-
-- Dashboard berjalan
-- Component Library stabil
-- Responsive stabil
-- Demo dapat digunakan
+- seluruh Sprint selesai
+- deliverable selesai
+- Sprint Review selesai
+- technical debt berada pada level yang dapat diterima
+- dokumentasi sinkron
+- tidak ada blocker
 
 ---
 
-## v1.0.0 Stable
+# Release Exit Criteria
 
-Selesai apabila:
+Release dianggap selesai apabila:
 
-- API stabil
-- Dokumentasi lengkap
-- Tidak ada blocker
-- Siap digunakan sebagai starter project
+- seluruh Milestone selesai
+- seluruh acceptance criteria terpenuhi
+- build berhasil
+- documentation complete
+- CHANGELOG diperbarui
+- Git Tag dibuat
+
+---
+
+# Roadmap Governance
+
+Perubahan Roadmap mengikuti proses berikut.
+
+```
+Discussion
+
+↓
+
+Evaluation
+
+↓
+
+Roadmap Update
+
+↓
+
+Sprint Planning
+
+↓
+
+Implementation
+```
+
+Roadmap tidak berubah secara langsung karena implementasi.
+
+---
+
+# Roadmap Review
+
+Roadmap direview:
+
+- setiap Milestone selesai
+- sebelum Release baru dimulai
+- ketika prioritas berubah
+- ketika terdapat perubahan besar pada Architecture
+
+Pertanyaan utama saat review:
+
+- Apakah roadmap masih relevan?
+- Apakah prioritas berubah?
+- Apakah ada capability baru?
+- Apakah milestone perlu dipecah?
+
+---
+
+# Risk Management
+
+Roadmap mempertimbangkan risiko berikut.
+
+- Scope Creep
+- Over Engineering
+- Technical Debt
+- Dependency Risk
+- Resource Constraint
+
+Setiap risiko dievaluasi pada Sprint Review dan Milestone Review.
 
 ---
 
 # Success Metrics
 
-Roadmap dianggap berhasil apabila:
+Keberhasilan Roadmap diukur berdasarkan:
 
-- struktur project tetap konsisten
-- technical debt terkendali
-- reusable component terus bertambah
-- dokumentasi selalu mengikuti implementasi
-- onboarding developer baru tetap mudah
+- Capability yang berhasil dibangun
+- Milestone yang selesai
+- Konsistensi engineering
+- Kualitas dokumentasi
+- Technical Debt yang terkendali
 
----
-
-# Roadmap Rules
-
-1. Roadmap mengikuti Release.
-2. Release terdiri atas Milestone.
-3. Milestone terdiri atas Sprint.
-4. Sprint terdiri atas Task.
-5. Task menghasilkan Commit.
-
-Perubahan roadmap harus melalui ADR apabila mengubah arah arsitektur atau strategi pengembangan.
+Jumlah Task bukan indikator utama keberhasilan.
 
 ---
 
-# Future Evolution
+# Working Agreement
 
-Roadmap akan berkembang seiring bertambahnya fitur, namun prinsip berikut tidak berubah:
+Engineering Team menyepakati:
 
-- Documentation First
-- Architecture First
-- Sprint Based Development
-- Milestone Driven Release
-- Small Commit Philosophy
+- Roadmap bersifat strategis.
+- Product Backlog bersifat operasional.
+- Sprint menghasilkan capability.
+- Milestone menghasilkan value.
+- Release menghasilkan produk.
+
+---
+
+# Related Documents
+
+- 01_ENGINEERING_HANDBOOK.md
+- 02_ARCHITECTURE.md
+- 03_DESIGN_SYSTEM.md
+- 06_DECISIONS.md
+- 10_BACKLOG.md
+- 11_SPRINT_GUIDE.md
 
 ---
 
 # Revision History
 
-## Checkpoint 001.1
+## Checkpoint 001
+
+Initial Product Roadmap.
+
+## Checkpoint 001.2
 
 ### Added
 
-- Development Hierarchy
-- Release Planning
-- Sprint Planning
-- Milestone Planning
-- Release Criteria
-- Roadmap Rules
+- Roadmap Scope
+- Roadmap Ownership
+- Planning Horizon
+- Release Strategy
+- Roadmap Governance
+- Roadmap Review
+- Risk Management
+- Milestone Exit Criteria
+- Release Exit Criteria
 
 ### Changed
 
-- Roadmap direstrukturisasi menjadi:
-  Release → Milestone → Sprint → Task → Commit
-
-- Sprint menjadi unit kerja utama.
-
-- Task (GAK) menjadi unit implementasi terkecil.
-
-- Commit mengikuti Conventional Commit.
+- Roadmap berfokus pada strategi, bukan implementasi.
+- Detail Task dipindahkan ke Product Backlog.
+- Sprint hanya mendeskripsikan Goal dan Deliverable.
+- Menambahkan fase Release Candidate (RC) sebelum Stable.
